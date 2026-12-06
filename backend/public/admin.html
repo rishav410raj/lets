@@ -5,767 +5,485 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard | Let's Talk English Class</title>
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="./css/admin.css">
 
-  
-<style>
-  :root {
-    --blue: #4f46e5;
-    --blue-dark: #3730a3;
-    --dark: #172033;
-    --muted: #778197;
-    --border: #e7eaf1;
-    --background: #f5f7fc;
-    --white: #ffffff;
-    --green: #15803d;
-    --red: #dc2626;
-    --radius: 16px;
-    --shadow: 0 8px 28px rgba(25, 37, 66, .045);
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 95px;
-  }
-
-  body {
-    margin: 0;
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
-    background: var(--background);
-    color: var(--dark);
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  button, input, select, textarea {
-    font: inherit;
-  }
-
-  button {
-    transition: background .2s ease, border-color .2s ease,
-      color .2s ease, box-shadow .2s ease, transform .2s ease;
-  }
-
-  .hidden {
-    display: none !important;
-  }
-
-  .muted {
-    color: var(--muted);
-    font-size: 13px;
-  }
-
-  /* LOGIN SCREEN */
-  .login-wrapper {
-  position: relative;
-  isolation: isolate;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  overflow: hidden;
-  background:
-    linear-gradient(
-      135deg,
-      rgba(9, 20, 48, 0.78),
-      rgba(29, 45, 91, 0.58)
-    ),
-    url("./images/adminlogin.png") center / cover no-repeat,
-    #172554;
-}
-
-.login-wrapper::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(
-      circle at 15% 20%,
-      rgba(99, 102, 241, 0.34),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 85% 80%,
-      rgba(56, 189, 248, 0.22),
-      transparent 32%
-    );
-  pointer-events: none;
-}
-  .login-card {
-    width: 100%;
-    max-width: 440px;
-    padding: 38px;
-    border: 1px solid rgba(255,255,255,.9);
-    border-radius: 24px;
-    background: rgba(255,255,255,.94);
-    box-shadow: 0 24px 80px rgba(34, 45, 90, .12);
-  }
-
-  .brand {
-    color: var(--blue);
-    font-size: 19px;
-    font-weight: 850;
-    letter-spacing: -.6px;
-  }
-
-  #loginHeading {
-    color: var(--dark);
-    letter-spacing: -.7px;
-  }
-
-  #loginForm .form-label,
-  #studentForm .form-label,
-  #courseForm .form-label,
-  #passwordForm .form-label,
-  #page-fees .form-label {
-    font-size: 13px;
-    font-weight: 650;
-    color: #39445a;
-    margin-bottom: 7px;
-  }
-
-  /* SIDEBAR */
-  .sidebar {
-    width: 260px;
-    position: fixed;
-    inset: 0 auto 0 0;
-    z-index: 20;
-    overflow-y: auto;
-    padding: 25px 17px;
-    background: #151d33;
-    border-right: 1px solid rgba(255,255,255,.06);
-    color: #fff;
-    scrollbar-width: thin;
-    scrollbar-color: #39445f transparent;
-  }
-
-  .sidebar-brand {
-    padding: 7px 12px 25px;
-    margin-bottom: 22px;
-    border-bottom: 1px solid rgba(255,255,255,.12);
-  }
-
-  .sidebar .brand {
-    color: #fff;
-    font-size: 17px;
-  }
-
-  .sidebar .muted {
-    color: #a2aec5;
-    font-size: 12px;
-  }
-
-  .nav-item-custom {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    width: 100%;
-    padding: 12px 14px;
-    margin: 5px 0;
-    border: 1px solid transparent;
-    border-radius: 11px;
-    background: transparent;
-    color: #b9c3d7;
-    text-align: left;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .nav-item-custom:hover {
-    color: #fff;
-    background: rgba(255,255,255,.07);
-  }
-
-  .nav-item-custom.active {
-    color: #fff;
-    background: linear-gradient(110deg, #4f46e5, #6258ef);
-    border-color: rgba(255,255,255,.1);
-    box-shadow: 0 5px 18px rgba(79,70,229,.25);
-  }
-
-  .sidebar hr {
-    border-color: rgba(255,255,255,.15);
-    margin: 23px 7px;
-  }
-
-  .sidebar #logoutButton {
-    color: #fca5a5;
-  }
-
-  .sidebar #logoutButton:hover {
-    background: rgba(239,68,68,.12);
-    color: #fecaca;
-  }
-
-  /* MAIN AREA */
-  .main {
-    min-height: 100vh;
-    margin-left: 260px;
-  }
-
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    min-height: 82px;
-    padding: 17px 34px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    background: rgba(255,255,255,.94);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(14px);
-  }
-
-  .topbar h1 {
-    font-size: 19px;
-    letter-spacing: -.5px;
-    color: var(--dark);
-  }
-
-  #adminName {
-    font-size: 13px;
-    color: var(--dark);
-  }
-
-  #adminEmail {
-    overflow-wrap: anywhere;
-  }
-
-  .content {
-    max-width: 1800px;
-    margin: 0 auto;
-    padding: 32px;
-  }
-
-  .page-section > .mb-4 h2 {
-    font-size: 25px;
-    letter-spacing: -.8px;
-  }
-
-  .page-section > .mb-4 p {
-    margin-bottom: 0;
-  }
-
-  /* PANELS AND STAT CARDS */
-  .panel {
-    margin-bottom: 24px;
-    padding: 26px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--white);
-    box-shadow: var(--shadow);
-  }
-
-  .panel h2,
-  .panel h3 {
-    color: var(--dark);
-    letter-spacing: -.35px;
-  }
-
-  .page-section {
-    display: none;
-    animation: sectionIn .25s ease;
-  }
-
-  .page-section.active {
-    display: block;
-  }
-
-  @keyframes sectionIn {
-    from {
-      opacity: 0;
-      transform: translateY(5px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .stat-card {
-    position: relative;
-    height: 100%;
-    min-height: 135px;
-    overflow: hidden;
-    padding: 23px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: #fff;
-    box-shadow: var(--shadow);
-    transition: transform .2s ease, box-shadow .2s ease;
-  }
-
-  .stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 32px rgba(25,37,66,.08);
-  }
-
-  .stat-label {
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 650;
-    letter-spacing: .15px;
-  }
-
-  .stat-value {
-    margin-top: 12px;
-    color: var(--dark);
-    font-size: clamp(24px, 2vw, 32px);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -1px;
-    overflow-wrap: anywhere;
-  }
-
-  /* FORMS */
-  .form-control,
-  .form-select {
-    min-height: 44px;
-    padding: 10px 13px;
-    border: 1px solid #dce2ed;
-    border-radius: 10px;
-    background-color: #fff;
-    color: var(--dark);
-    font-size: 13px;
-    box-shadow: none;
-    transition: border-color .2s, box-shadow .2s;
-  }
-
-  textarea.form-control {
-    min-height: 100px;
-    resize: vertical;
-  }
-
-  .form-control::placeholder {
-    color: #a1aabc;
-  }
-
-  .form-control:focus,
-  .form-select:focus {
-    border-color: #818cf8;
-    box-shadow: 0 0 0 4px rgba(99,102,241,.12);
-  }
-
-  /* BUTTONS */
-  .btn {
-    min-height: 39px;
-    padding: 9px 15px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 650;
-    transition: all .2s ease;
-  }
-
-  .btn-primary {
-    background: var(--blue);
-    border-color: var(--blue);
-    box-shadow: 0 3px 9px rgba(79,70,229,.12);
-  }
-
-  .btn-primary:hover {
-    background: var(--blue-dark);
-    border-color: var(--blue-dark);
-    box-shadow: 0 5px 14px rgba(79,70,229,.2);
-    transform: translateY(-1px);
-  }
-
-  .btn-outline-primary {
-    color: var(--blue);
-    border-color: #d8dcfa;
-    background: #fff;
-  }
-
-  .btn-outline-primary:hover {
-    color: #fff;
-    background: var(--blue);
-    border-color: var(--blue);
-  }
-
-  .btn-outline-secondary {
-    border-color: #dce2ed;
-    color: #596579;
-    background: #fff;
-  }
-
-  .btn-outline-secondary:hover {
-    background: #f1f4f9;
-    border-color: #cbd3e0;
-    color: var(--dark);
-  }
-
-  .btn-outline-danger {
-    border-color: #fee2e2;
-    color: #dc2626;
-  }
-
-  .btn-outline-danger:hover {
-    color: #fff;
-    background: #dc2626;
-    border-color: #dc2626;
-  }
-
-  .btn-success {
-    background: #15803d;
-    border-color: #15803d;
-  }
-
-  .btn:disabled {
-    cursor: not-allowed;
-    opacity: .55;
-    transform: none;
-  }
-
-  /* TABLES */
-  .table-responsive {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    scrollbar-width: thin;
-  }
-
-  .table {
-    margin-bottom: 0;
-    vertical-align: middle;
-    font-size: 13px;
-  }
-
-  .table > :not(caption) > * > * {
-    padding: 15px 16px;
-    border-bottom-color: #edf0f5;
-  }
-
-  .table thead th {
-    padding-top: 14px;
-    padding-bottom: 14px;
-    background: #f7f8fc;
-    color: #788399;
-    font-size: 10px;
-    font-weight: 750;
-    letter-spacing: .65px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .table tbody tr:last-child td {
-    border-bottom: 0;
-  }
-
-  .table-hover > tbody > tr:hover > * {
-    background: #fafbff;
-    color: inherit;
-  }
-
-  .table .btn {
-    min-height: 32px;
-    padding: 6px 10px;
-    font-size: 11px;
-  }
-
-  .empty {
-    padding: 32px 20px !important;
-    text-align: center;
-    color: var(--muted);
-  }
-
-  /* STATUS BADGES */
-  .status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 10px;
-    border: 1px solid #bbf7d0;
-    border-radius: 30px;
-    background: #f0fdf4;
-    color: #15803d;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .status-inactive {
-    border-color: #fecaca;
-    background: #fef2f2;
-    color: #b91c1c;
-  }
-
-  /* PROFILE DETAILS */
-  .profile-item {
-    height: 100%;
-    padding: 17px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: #f9faff;
-    transition: border-color .2s ease, background .2s ease;
-  }
-
-  .profile-item:hover {
-    border-color: #c7d2fe;
-    background: #f5f6ff;
-  }
-
-  .profile-label {
-    margin-bottom: 7px;
-    color: #8791a5;
-    font-size: 10px;
-    font-weight: 750;
-    letter-spacing: .7px;
-    text-transform: uppercase;
-  }
-
-  .profile-value {
-    color: #263149;
-    font-size: 13px;
-    font-weight: 650;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-  }
-
-  .profile-avatar {
-    display: block;
-    width: 86px;
-    height: 86px;
-    margin-bottom: 12px;
-    border: 3px solid #fff;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #e9edff;
-    box-shadow: 0 0 0 1px var(--border), 0 5px 15px #17203312;
-  }
-
-  /* ALERTS */
-  .alert {
-    padding: 13px 16px;
-    border-radius: 11px;
-    font-size: 13px;
-    overflow-wrap: anywhere;
-  }
-
-  .alert-success {
-    border-color: #bbf7d0;
-    background: #f0fdf4;
-    color: #166534;
-  }
-
-  .alert-danger {
-    border-color: #fecaca;
-    background: #fef2f2;
-    color: #b91c1c;
-  }
-
-  .alert-info {
-    border-color: #bfdbfe;
-    background: #eff6ff;
-    color: #1d4ed8;
-  }
-
-  /* FEE SUMMARY */
-  #feeDetailsPanel .stat-card:nth-child(1) {
-    border-top: 3px solid #6366f1;
-  }
-
-  #feeDetailsPanel .stat-card:nth-child(2) {
-    border-top: 3px solid #22c55e;
-  }
-
-  #feeDetailsPanel .stat-card:nth-child(3) {
-    border-top: 3px solid #ef4444;
-  }
-
-  /* FOCUS ACCESSIBILITY */
-  button:focus-visible,
-  a:focus-visible {
-    outline: 3px solid #a5b4fc;
-    outline-offset: 3px;
-  }
-
-  /* TABLET */
-  @media (max-width: 1100px) {
-    .sidebar {
-      width: 225px;
-      padding: 22px 13px;
+  <style>
+    :root {
+      --blue: #4f46e5;
+      --blue-dark: #3730a3;
+      --dark: #172033;
+      --muted: #778197;
+      --border: #e7eaf1;
+      --background: #f5f7fc;
+      --white: #ffffff;
+      --green: #15803d;
+      --red: #dc2626;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(25, 37, 66, .045);
     }
 
-    .main {
-      margin-left: 225px;
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 95px;
     }
 
-    .content {
-      padding: 24px;
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--background);
+      color: var(--dark);
+      font-size: 14px;
+      line-height: 1.6;
     }
 
-    .topbar {
-      padding-right: 24px;
-      padding-left: 24px;
-    }
+    button, input, select, textarea { font: inherit; }
+    button { transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 13px; }
 
-    .panel {
-      padding: 21px;
-    }
-  }
-
-  /* MOBILE */
-  @media (max-width: 800px) {
-    .sidebar {
+    /* LOGIN */
+    .login-wrapper {
       position: relative;
-      inset: auto;
+      isolation: isolate;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(9,20,48,.78), rgba(29,45,91,.58)),
+        url("./images/adminlogin.png") center / cover no-repeat,
+        #172554;
+    }
+
+    .login-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(99,102,241,.34), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(56,189,248,.22), transparent 32%);
+      pointer-events: none;
+    }
+
+    .login-card {
       width: 100%;
-      padding: 15px;
-      border-right: 0;
-      border-bottom: 1px solid var(--border);
+      max-width: 440px;
+      padding: 38px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 24px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 24px 80px rgba(34,45,90,.12);
+    }
+
+    .brand {
+      color: var(--blue);
+      font-size: 19px;
+      font-weight: 850;
+      letter-spacing: -.6px;
+    }
+
+    #loginHeading { color: var(--dark); letter-spacing: -.7px; }
+
+    #loginForm .form-label,
+    #studentForm .form-label,
+    #courseForm .form-label,
+    #passwordForm .form-label,
+    #page-fees .form-label,
+    #notificationForm .form-label {
+      font-size: 13px;
+      font-weight: 650;
+      color: #39445a;
+      margin-bottom: 7px;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 260px;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 20;
+      overflow-y: auto;
+      padding: 25px 17px;
       background: #151d33;
+      border-right: 1px solid rgba(255,255,255,.06);
+      color: #fff;
+      scrollbar-width: thin;
+      scrollbar-color: #39445f transparent;
     }
 
     .sidebar-brand {
-      padding: 5px 7px 15px;
-      margin-bottom: 12px;
+      padding: 7px 12px 25px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
     }
 
-    .sidebar .brand {
-      font-size: 17px;
+    .sidebar .brand { color: #fff; font-size: 17px; }
+    .sidebar .muted { color: #a2aec5; font-size: 12px; }
+
+    .nav-item-custom {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 12px 14px;
+      margin: 5px 0;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: transparent;
+      color: #b9c3d7;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .sidebar > button[data-page] {
-      display: inline-flex;
-      width: auto;
-      margin: 3px 2px;
-      padding: 9px 11px;
-      font-size: 11px;
+    .nav-item-custom:hover {
+      color: #fff;
+      background: rgba(255,255,255,.07);
+    }
+
+    .nav-item-custom.active {
+      color: #fff;
+      background: linear-gradient(110deg, #4f46e5, #6258ef);
+      border-color: rgba(255,255,255,.1);
+      box-shadow: 0 5px 18px rgba(79,70,229,.25);
     }
 
     .sidebar hr {
-      margin: 12px 0;
+      border-color: rgba(255,255,255,.15);
+      margin: 23px 7px;
     }
 
-    .sidebar #logoutButton {
-      width: auto;
-      padding: 8px 12px;
+    .sidebar #logoutButton { color: #fca5a5; }
+    .sidebar #logoutButton:hover {
+      background: rgba(239,68,68,.12);
+      color: #fecaca;
     }
 
-    .main {
-      margin-left: 0;
-      min-width: 0;
-    }
+    /* MAIN */
+    .main { min-height: 100vh; margin-left: 260px; }
 
     .topbar {
-      position: relative;
-      min-height: 72px;
-      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      min-height: 82px;
+      padding: 17px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
     }
 
     .topbar h1 {
-      font-size: 17px;
+      font-size: 19px;
+      letter-spacing: -.5px;
+      color: var(--dark);
     }
+
+    #adminName { font-size: 13px; color: var(--dark); }
+    #adminEmail { overflow-wrap: anywhere; }
 
     .content {
-      padding: 20px 16px;
+      max-width: 1800px;
+      margin: 0 auto;
+      padding: 32px;
     }
 
-    .page-section > .mb-4 h2 {
-      font-size: 22px;
-    }
+    .page-section > .mb-4 h2 { font-size: 25px; letter-spacing: -.8px; }
+    .page-section > .mb-4 p { margin-bottom: 0; }
 
+    /* PANELS */
     .panel {
-      padding: 18px;
-      margin-bottom: 17px;
-      border-radius: 14px;
+      margin-bottom: 24px;
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2, .panel h3 { color: var(--dark); letter-spacing: -.35px; }
+
+    .page-section { display: none; animation: sectionIn .25s ease; }
+    .page-section.active { display: block; }
+
+    @keyframes sectionIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .stat-card {
-      min-height: 115px;
-      padding: 18px;
+      position: relative;
+      height: 100%;
+      min-height: 135px;
+      overflow: hidden;
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(25,37,66,.08);
+    }
+
+    .stat-label { color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .15px; }
 
     .stat-value {
-      font-size: 27px;
+      margin-top: 12px;
+      color: var(--dark);
+      font-size: clamp(24px, 2vw, 32px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      overflow-wrap: anywhere;
     }
 
-    .login-card {
-      padding: 28px 23px;
-      border-radius: 20px;
+    /* FORMS */
+    .form-control, .form-select {
+      min-height: 44px;
+      padding: 10px 13px;
+      border: 1px solid #dce2ed;
+      border-radius: 10px;
+      background-color: #fff;
+      color: var(--dark);
+      font-size: 13px;
+      box-shadow: none;
+      transition: border-color .2s, box-shadow .2s;
     }
+
+    textarea.form-control { min-height: 100px; resize: vertical; }
+    .form-control::placeholder { color: #a1aabc; }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 4px rgba(99,102,241,.12);
+    }
+
+    /* BUTTONS */
+    .btn {
+      min-height: 39px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 650;
+      transition: all .2s ease;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      box-shadow: 0 3px 9px rgba(79,70,229,.12);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      border-color: var(--blue-dark);
+      box-shadow: 0 5px 14px rgba(79,70,229,.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-primary { color: var(--blue); border-color: #d8dcfa; background: #fff; }
+
+    .btn-outline-primary:hover {
+      color: #fff;
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .btn-outline-secondary { border-color: #dce2ed; color: #596579; background: #fff; }
+    .btn-outline-secondary:hover { background: #f1f4f9; border-color: #cbd3e0; color: var(--dark); }
+    .btn-outline-danger { border-color: #fee2e2; color: #dc2626; }
+    .btn-outline-danger:hover { color: #fff; background: #dc2626; border-color: #dc2626; }
+    .btn-success { background: #15803d; border-color: #15803d; }
+    .btn:disabled { cursor: not-allowed; opacity: .55; transform: none; }
+
+    /* TABLES */
+    .table-responsive {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      scrollbar-width: thin;
+    }
+
+    .table { margin-bottom: 0; vertical-align: middle; font-size: 13px; }
 
     .table > :not(caption) > * > * {
-      padding: 12px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .content {
-      padding: 15px 11px;
+      padding: 15px 16px;
+      border-bottom-color: #edf0f5;
     }
 
-    .topbar {
-      align-items: flex-start;
-      padding: 15px 12px;
-    }
-
-    #adminName {
-      font-size: 12px;
-    }
-
-    #adminEmail {
-      max-width: 145px;
+    .table thead th {
+      padding-top: 14px;
+      padding-bottom: 14px;
+      background: #f7f8fc;
+      color: #788399;
       font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .65px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
     }
 
-    .sidebar > button[data-page] {
-      font-size: 10px;
-      padding: 8px 9px;
-    }
+    .table tbody tr:last-child td { border-bottom: 0; }
+    .table-hover > tbody > tr:hover > * { background: #fafbff; color: inherit; }
+    .table .btn { min-height: 32px; padding: 6px 10px; font-size: 11px; }
+    .empty { padding: 32px 20px !important; text-align: center; color: var(--muted); }
 
-    .panel {
-      padding: 15px;
-    }
-
-    .stat-card {
-      padding: 16px;
-    }
-
-    .stat-label {
+    /* STATUS */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border: 1px solid #bbf7d0;
+      border-radius: 30px;
+      background: #f0fdf4;
+      color: #15803d;
       font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .stat-value {
-      font-size: 24px;
+    .status-inactive {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
     }
 
-    .d-flex.justify-content-between {
-      flex-wrap: wrap;
+    /* PROFILE */
+    .profile-item {
+      height: 100%;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f9faff;
+      transition: border-color .2s ease, background .2s ease;
     }
 
-    .login-card {
-      padding: 25px 20px;
+    .profile-item:hover { border-color: #c7d2fe; background: #f5f6ff; }
+    .profile-label { margin-bottom: 7px; color: #8791a5; font-size: 10px; font-weight: 750; letter-spacing: .7px; text-transform: uppercase; }
+    .profile-value { color: #263149; font-size: 13px; font-weight: 650; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+    .profile-avatar {
+      display: block;
+      width: 86px;
+      height: 86px;
+      margin-bottom: 12px;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e9edff;
+      box-shadow: 0 0 0 1px var(--border), 0 5px 15px #17203312;
     }
 
-    .table {
-      font-size: 12px;
-    }
-  }
+    /* ALERTS */
+    .alert { padding: 13px 16px; border-radius: 11px; font-size: 13px; overflow-wrap: anywhere; }
+    .alert-success { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
+    .alert-danger { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
+    .alert-info { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; }
 
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      scroll-behavior: auto !important;
-      animation-duration: .01ms !important;
-      transition-duration: .01ms !important;
-    }
-  }
-</style>
+    #feeDetailsPanel .stat-card:nth-child(1) { border-top: 3px solid #6366f1; }
+    #feeDetailsPanel .stat-card:nth-child(2) { border-top: 3px solid #22c55e; }
+    #feeDetailsPanel .stat-card:nth-child(3) { border-top: 3px solid #ef4444; }
 
+    button:focus-visible, a:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 3px; }
+
+    /* TABLET */
+    @media (max-width: 1100px) {
+      .sidebar { width: 225px; padding: 22px 13px; }
+      .main { margin-left: 225px; }
+      .content { padding: 24px; }
+      .topbar { padding-right: 24px; padding-left: 24px; }
+      .panel { padding: 21px; }
+    }
+
+    /* MOBILE */
+    @media (max-width: 800px) {
+      .sidebar {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        padding: 15px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        background: #151d33;
+      }
+
+      .sidebar-brand { padding: 5px 7px 15px; margin-bottom: 12px; }
+      .sidebar .brand { font-size: 17px; }
+
+      .sidebar > button[data-page] {
+        display: inline-flex;
+        width: auto;
+        margin: 3px 2px;
+        padding: 9px 11px;
+        font-size: 11px;
+      }
+
+      .sidebar hr { margin: 12px 0; }
+      .sidebar #logoutButton { width: auto; padding: 8px 12px; }
+      .main { margin-left: 0; min-width: 0; }
+
+      .topbar {
+        position: relative;
+        min-height: 72px;
+        padding: 16px 20px;
+      }
+
+      .topbar h1 { font-size: 17px; }
+      .content { padding: 20px 16px; }
+      .page-section > .mb-4 h2 { font-size: 22px; }
+      .panel { padding: 18px; margin-bottom: 17px; border-radius: 14px; }
+      .stat-card { min-height: 115px; padding: 18px; }
+      .stat-value { font-size: 27px; }
+      .login-card { padding: 28px 23px; border-radius: 20px; }
+      .table > :not(caption) > * > * { padding: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .content { padding: 15px 11px; }
+      .topbar { align-items: flex-start; padding: 15px 12px; }
+      #adminName { font-size: 12px; }
+      #adminEmail { max-width: 145px; font-size: 10px; }
+      .sidebar > button[data-page] { font-size: 10px; padding: 8px 9px; }
+      .panel { padding: 15px; }
+      .stat-card { padding: 16px; }
+      .stat-label { font-size: 11px; }
+      .stat-value { font-size: 24px; }
+      .d-flex.justify-content-between { flex-wrap: wrap; }
+      .login-card { padding: 25px 20px; }
+      .table { font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 
 <body>
-  <!-- Login / initial admin setup -->
+
+  <!-- LOGIN -->
   <section id="loginScreen" class="login-wrapper">
     <div class="login-card">
       <div class="brand mb-2">Let's Talk English Class</div>
@@ -779,23 +497,25 @@
           <label for="loginEmail" class="form-label">Email</label>
           <input id="loginEmail" class="form-control" type="email" required autocomplete="username">
         </div>
+
         <div class="mb-3">
           <label for="loginPassword" class="form-label">Password</label>
           <input id="loginPassword" class="form-control" type="password" required autocomplete="current-password">
         </div>
+
         <div id="signupNameWrap" class="mb-3 hidden">
           <label for="signupName" class="form-label">Admin name</label>
           <input id="signupName" class="form-control" autocomplete="name">
         </div>
-        <button id="loginSubmit" class="btn btn-primary w-100 py-2" type="submit">
-          Login
-        </button>
+
+        <button id="loginSubmit" class="btn btn-primary w-100 py-2" type="submit">Login</button>
       </form>
     </div>
   </section>
 
-  <!-- Dashboard -->
+  <!-- DASHBOARD -->
   <div id="adminApp" class="hidden">
+
     <aside class="sidebar">
       <div class="sidebar-brand">
         <div class="brand">Let's Talk English</div>
@@ -804,66 +524,228 @@
 
       <button class="nav-item-custom active" data-page="overview">📊 Overview</button>
       <button class="nav-item-custom" data-page="students">👥 Student Accounts</button>
+      <button class="nav-item-custom" data-page="notifications">🔔 Notifications</button>
       <button class="nav-item-custom" data-page="registered">✅ Registered Students</button>
       <button class="nav-item-custom" data-page="fees">💰 Fee Management</button>
+      <button class="nav-item-custom" data-page="receipts">
+       <i class="fas fa-receipt"></i><span>Fee Receipts</span> </button>
       <button class="nav-item-custom" data-page="admissions">📝 Admissions</button>
       <button class="nav-item-custom" data-page="courses">📚 Courses</button>
+      <button class="nav-item-custom" data-page="syllabus">📄 Manage Syllabus</button>
       <button class="nav-item-custom" data-page="password">🔒 Change Password</button>
 
       <hr>
-    
-<button
-  type="button"
-  id="logoutButton"
-  class="btn btn-outline-danger w-100 mt-2"
->
-  <i class="bi bi-box-arrow-right me-2"></i> Logout
-</button>
 
-<button
-  type="button"
-  class="btn btn-outline-danger w-100 mt-2"
-  id="deleteAdminAccountBtn"
->
-  <i class="bi bi-trash3 me-2"></i> Delete Account
-</button>
+      <button type="button" id="logoutButton" class="btn btn-outline-danger w-100 mt-2">
+        Logout
+      </button>
 
+      <button type="button" class="btn btn-outline-danger w-100 mt-2" id="deleteAdminAccountBtn">
+        Delete Account
+      </button>
     </aside>
 
     <main class="main">
+
       <header class="topbar">
         <div>
           <h1 id="pageTitle" class="h5 fw-bold mb-1">Overview</h1>
           <div class="muted">Let's Talk English Class Admin</div>
         </div>
-       
-        
-<div class="d-flex align-items-center gap-3">
-  <div>
-    <div id="adminName" class="fw-bold">Admin</div>
-    <div id="adminEmail" class="muted"></div>
-  </div>
 
-  <div class="text-center">
-    <img
-      id="adminProfilePreview"
-      src="images/logo.svg"
-      alt="Admin Profile Photo"
-      width="64"
-      height="64"
-      style="object-fit: cover; border-radius: 50%; border: 2px solid #ddd;"
-    >
+        <div class="d-flex align-items-center gap-3">
+          <div>
+            <div id="adminName" class="fw-bold">Admin</div>
+            <div id="adminEmail" class="muted"></div>
+          </div>
 
-   
-  
-  </div>
+          <div class="text-center">
+            <img
+              id="adminProfilePreview"
+              src="images/logo.svg"
+              alt="Admin Profile Photo"
+              width="64"
+              height="64"
+              style="object-fit:cover;border-radius:50%;border:2px solid #ddd;"
+            >
+          </div>
+        </div>
 
-
-<p id="profilePhotoMessage" role="status"></p>
+        <p id="profilePhotoMessage" role="status"></p>
       </header>
 
       <div class="content">
-        <!-- Overview -->
+<!-- MANAGE SYLLABUS -->
+<section id="page-syllabus" class="page-section">
+
+  <div class="mb-4">
+    <h2 class="h4 fw-bold">Manage Syllabus</h2>
+    <p class="muted">Upload, update and manage course syllabus PDFs.</p>
+  </div>
+
+  <!-- UPLOAD SYLLABUS -->
+  <div class="panel mb-4">
+    <h3 class="h5 fw-bold mb-3" id="syllabusFormHeading">
+      Upload New Syllabus
+    </h3>
+
+    <div id="syllabusMessage" class="alert hidden"></div>
+
+    <form id="syllabusForm" enctype="multipart/form-data">
+
+      <input type="hidden" id="syllabusId">
+
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label for="syllabusTitle" class="form-label">Syllabus Title</label>
+          <input
+            type="text"
+            id="syllabusTitle"
+            class="form-control"
+            maxlength="150"
+            placeholder="e.g. Class 12 English Syllabus"
+            required
+          >
+        </div>
+
+        <div class="col-md-6">
+          <label for="syllabusCourse" class="form-label">Course</label>
+          <input
+            type="text"
+            id="syllabusCourse"
+            class="form-control"
+            maxlength="100"
+            placeholder="e.g. Class 12th English"
+            required
+          >
+        </div>
+
+        <div class="col-md-6">
+          <label for="syllabusBoard" class="form-label">Board</label>
+          <input
+            type="text"
+            id="syllabusBoard"
+            class="form-control"
+            maxlength="100"
+            placeholder="e.g. CBSE / BSEB"
+          >
+        </div>
+
+        <div class="col-md-6">
+          <label for="syllabusSession" class="form-label">Academic Session</label>
+          <input
+            type="text"
+            id="syllabusSession"
+            class="form-control"
+            maxlength="50"
+            placeholder="e.g. 2026-27"
+          >
+        </div>
+
+        <div class="col-12">
+          <label for="syllabusDescription" class="form-label">Description</label>
+          <textarea
+            id="syllabusDescription"
+            class="form-control"
+            rows="3"
+            maxlength="1000"
+            placeholder="Enter syllabus details..."
+          ></textarea>
+        </div>
+
+        <div class="col-12">
+          <label for="syllabusPdf" class="form-label">Syllabus PDF</label>
+          <input
+            type="file"
+            id="syllabusPdf"
+            class="form-control"
+            accept=".pdf,application/pdf"
+          >
+          <small class="text-muted">
+            Only PDF files are allowed. Maximum size: 10 MB.
+          </small>
+        </div>
+
+        <div class="col-12">
+          <div class="form-check">
+            <input
+              type="checkbox"
+              id="syllabusPublished"
+              class="form-check-input"
+            >
+            <label class="form-check-label" for="syllabusPublished">
+              Publish syllabus on website
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <button type="submit" class="btn btn-primary" id="saveSyllabusBtn">
+          Upload Syllabus
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary hidden"
+          id="cancelSyllabusEdit"
+        >
+          Cancel Edit
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- SYLLABUS LIST -->
+  <div class="panel">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+      <div>
+        <h3 class="h5 fw-bold mb-1">All Syllabus Records</h3>
+        <p class="muted mb-0">Manage uploaded syllabus PDFs.</p>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-outline-primary"
+        id="refreshSyllabus"
+      >
+        <i class="fas fa-sync-alt"></i> Refresh
+      </button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Course</th>
+            <th>Board</th>
+            <th>Session</th>
+            <th>Status</th>
+            <th>PDF</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="syllabusTableBody">
+          <tr>
+            <td colspan="7" class="text-center">
+              Click Refresh to load syllabus records.
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+
+</section>
+        <!-- OVERVIEW -->
         <section id="page-overview" class="page-section active">
           <div class="mb-4">
             <h2 class="h4 fw-bold">Dashboard Overview</h2>
@@ -877,18 +759,21 @@
                 <div id="totalStudents" class="stat-value">—</div>
               </div>
             </div>
+
             <div class="col-sm-6 col-xl-3">
               <div class="stat-card">
                 <div class="stat-label">Registered Students</div>
                 <div id="totalRegistered" class="stat-value">—</div>
               </div>
             </div>
+
             <div class="col-sm-6 col-xl-3">
               <div class="stat-card">
                 <div class="stat-label">Admission Enquiries</div>
                 <div id="totalAdmissions" class="stat-value">—</div>
               </div>
             </div>
+
             <div class="col-sm-6 col-xl-3">
               <div class="stat-card">
                 <div class="stat-label">Available Courses</div>
@@ -903,11 +788,12 @@
               <button class="btn btn-primary" data-go="students">Create Student Account</button>
               <button class="btn btn-outline-primary" data-go="registered">View Registered Students</button>
               <button class="btn btn-outline-primary" data-go="admissions">View Admissions</button>
+              <button class="btn btn-outline-primary" data-go="notifications">Manage Notifications</button>
             </div>
           </div>
         </section>
 
-        <!-- Student account management -->
+        <!-- STUDENTS -->
         <section id="page-students" class="page-section">
           <div class="panel">
             <h2 class="h5 fw-bold mb-1" id="studentFormHeading">Create Student Account</h2>
@@ -923,14 +809,17 @@
                   <label for="studentFullName" class="form-label">Full Name</label>
                   <input id="studentFullName" class="form-control" required maxlength="100">
                 </div>
+
                 <div class="col-md-6">
                   <label for="studentEmail" class="form-label">Email</label>
                   <input id="studentEmail" class="form-control" type="email" required>
                 </div>
+
                 <div class="col-md-6" id="studentLoginIdWrap">
                   <label for="studentLoginId" class="form-label">Student Login ID</label>
                   <input id="studentLoginId" class="form-control" required maxlength="30">
                 </div>
+
                 <div class="col-md-6" id="studentPasswordWrap">
                   <label for="studentTemporaryPassword" class="form-label">Temporary Password</label>
                   <input id="studentTemporaryPassword" class="form-control" type="password" minlength="8" autocomplete="new-password">
@@ -971,7 +860,132 @@
           </div>
         </section>
 
-        <!-- Registered students -->
+        <!-- NOTIFICATIONS -->
+        <section id="page-notifications" class="page-section">
+
+          <div class="mb-4">
+            <h2 class="h4 fw-bold">Notifications Management</h2>
+            <p class="muted">Create and manage announcements displayed on your public website.</p>
+          </div>
+
+          <div class="panel">
+            <h2 class="h5 fw-bold mb-1" id="notificationFormHeading">Create Notification</h2>
+            <p class="muted">Active notifications will appear as floating popups on your website.</p>
+
+            <div id="notificationMessage" class="alert hidden" role="alert"></div>
+
+            <form id="notificationForm">
+              <input type="hidden" id="notificationMongoId">
+
+              <div class="row g-3">
+
+                <div class="col-12">
+                  <label for="notificationTitle" class="form-label">Notification Title</label>
+                  <input
+                    type="text"
+                    id="notificationTitle"
+                    class="form-control"
+                    maxlength="100"
+                    placeholder="Example: New Admission Open"
+                    required
+                  >
+                </div>
+
+                <div class="col-12">
+                  <label for="notificationText" class="form-label">Notification Message</label>
+                  <textarea
+                    id="notificationText"
+                    class="form-control"
+                    rows="4"
+                    maxlength="1000"
+                    placeholder="Write your announcement here..."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="notificationLinkText" class="form-label">Button Text (Optional)</label>
+                  <input
+                    type="text"
+                    id="notificationLinkText"
+                    class="form-control"
+                    maxlength="40"
+                    placeholder="Example: Apply Now"
+                  >
+                </div>
+
+                <div class="col-md-6">
+                  <label for="notificationLinkUrl" class="form-label">Button URL (Optional)</label>
+                  <input
+                    type="url"
+                    id="notificationLinkUrl"
+                    class="form-control"
+                    maxlength="500"
+                    placeholder="https://example.com"
+                  >
+                </div>
+
+                <div class="col-12">
+                  <div class="form-check">
+                    <input type="checkbox" id="notificationIsActive" class="form-check-input">
+                    <label class="form-check-label fw-semibold" for="notificationIsActive">
+                      Publish notification immediately
+                    </label>
+                  </div>
+
+                  <p class="muted mt-1">
+                    Unchecked notifications will remain saved but won't appear publicly.
+                  </p>
+                </div>
+
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <button type="submit" id="saveNotificationButton" class="btn btn-primary">
+                  Publish Notification
+                </button>
+
+                <button type="button" id="cancelNotificationEdit" class="btn btn-outline-secondary hidden">
+                  Cancel Edit
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+              <div>
+                <h2 class="h5 fw-bold mb-1">All Notifications</h2>
+                <p class="muted mb-0">View, edit, publish, deactivate or delete announcements.</p>
+              </div>
+
+              <button type="button" id="refreshNotifications" class="btn btn-outline-primary">
+                Refresh
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="notificationsBody">
+                  <tr><td colspan="5" class="empty">Open Notifications to load announcements.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- REGISTERED STUDENTS -->
         <section id="page-registered" class="page-section">
           <div class="panel">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
@@ -1018,138 +1032,257 @@
           </div>
         </section>
 
-<!-- Fee Management -->
-<section id="page-fees" class="page-section">
-  <div class="panel">
-    <h2 class="h5 fw-bold mb-1">Fee Management</h2>
-    <p class="muted">Set student fees, record payments and track pending balances.</p>
+        <!-- FEES -->
+        <section id="page-fees" class="page-section">
+          <div class="panel">
+            <h2 class="h5 fw-bold mb-1">Fee Management</h2>
+            <p class="muted">Set student fees, record payments and track pending balances.</p>
 
-    <div id="feeMessage" class="alert hidden" role="alert"></div>
+            <div id="feeMessage" class="alert hidden" role="alert"></div>
 
-    <div class="row g-3 align-items-end">
-      <div class="col-md-8">
-        <label for="feeStudentSelect" class="form-label">Select Student</label>
-        <select id="feeStudentSelect" class="form-select" required>
-          <option value="">Loading students...</option>
-        </select>
-      </div>
-      <div class="col-md-4">
-        <button type="button" id="refreshFeeStudents" class="btn btn-outline-primary w-100">
-          Refresh Students
-        </button>
-      </div>
-    </div>
+            <div class="row g-3 align-items-end">
+              <div class="col-md-8">
+                <label for="feeStudentSelect" class="form-label">Select Student</label>
+                <select id="feeStudentSelect" class="form-select" required>
+                  <option value="">Loading students...</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <button type="button" id="refreshFeeStudents" class="btn btn-outline-primary w-100">
+                  Refresh Students
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="feeDetailsPanel" class="hidden">
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="stat-card">
+                  <div class="stat-label">Total Fee</div>
+                  <div id="feeTotalDisplay" class="stat-value">₹0</div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="stat-card">
+                  <div class="stat-label">Paid Amount</div>
+                  <div id="feePaidDisplay" class="stat-value text-success">₹0</div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="stat-card">
+                  <div class="stat-label">Pending Fee</div>
+                  <div id="feePendingDisplay" class="stat-value text-danger">₹0</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 class="h5 fw-bold">Set Total Fee</h3>
+              <p class="muted">The total fee cannot be less than the amount already paid.</p>
+
+              <form id="totalFeeForm">
+                <div class="row g-3 align-items-end">
+                  <div class="col-md-8">
+                    <label for="totalFeeInput" class="form-label">Total Course Fee (₹)</label>
+                    <input id="totalFeeInput" type="number" class="form-control" min="0" step="0.01" required>
+                  </div>
+
+                  <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary w-100">Save Total Fee</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <h3 class="h5 fw-bold">Record Payment</h3>
+              <p class="muted">Record each payment received from the selected student.</p>
+
+              <form id="feePaymentForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="paymentAmount" class="form-label">Payment Amount (₹)</label>
+                    <input id="paymentAmount" type="number" class="form-control" min="0.01" step="0.01" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="paymentDate" class="form-label">Payment Date</label>
+                    <input id="paymentDate" type="date" class="form-control" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="paymentMethod" class="form-label">Payment Method</label>
+                    <select id="paymentMethod" class="form-select" required>
+                      <option value="Cash">Cash</option>
+                      <option value="UPI">UPI</option>
+                      <option value="Bank Transfer">Bank Transfer</option>
+                      <option value="Card">Card</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="paymentNote" class="form-label">Note (Optional)</label>
+                    <input id="paymentNote" type="text" class="form-control" maxlength="200" placeholder="Receipt number or remarks">
+                  </div>
+                </div>
+
+                <button type="submit" id="recordPaymentButton" class="btn btn-success mt-3">
+                  Record Payment
+                </button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+                <div>
+                  <h3 class="h5 fw-bold mb-1">Payment History</h3>
+                  <p class="muted mb-0">Recorded payments for the selected student.</p>
+                </div>
+
+                <button type="button" id="refreshFeeDetails" class="btn btn-outline-primary">
+                  Refresh
+                </button>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr><th>Date</th><th>Amount</th><th>Method</th><th>Note</th></tr>
+                  </thead>
+                  <tbody id="feePaymentsBody">
+                    <tr><td colspan="4" class="empty">Select a student to view payments.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+  
+<!-- ================= FEE RECEIPTS ================= -->
+
+<section class="page-section" id="page-receipts">
+
+  <div class="mb-4">
+      <h2>Fee Receipts</h2>
+      <p class="text-muted">
+          Generate and download professional student fee receipts.
+      </p>
   </div>
 
-  <div id="feeDetailsPanel" class="hidden">
-    <div class="row g-3 mb-4">
-      <div class="col-md-4">
-        <div class="stat-card">
-          <div class="stat-label">Total Fee</div>
-          <div id="feeTotalDisplay" class="stat-value">₹0</div>
-        </div>
+  <div class="panel">
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+          <div>
+              <h3 class="mb-1">Select Student</h3>
+              <p class="muted mb-0">
+                  Choose a student to view their payment history.
+              </p>
+          </div>
+
+          <span class="status-badge">
+              <i class="fas fa-shield-alt"></i>
+              Admin Only
+          </span>
       </div>
-      <div class="col-md-4">
-        <div class="stat-card">
-          <div class="stat-label">Paid Amount</div>
-          <div id="feePaidDisplay" class="stat-value text-success">₹0</div>
-        </div>
+
+      <div class="row g-3">
+          <div class="col-md-7">
+              <label class="form-label">Student</label>
+
+              <select class="form-select" id="receiptStudentSelect">
+                  <option value="">Loading students...</option>
+              </select>
+          </div>
+
+          <div class="col-md-5 d-flex align-items-end">
+              <button class="btn btn-primary w-100"
+                      type="button"
+                      id="loadReceiptPayments">
+                  <i class="fas fa-search me-2"></i>
+                  Load Payments
+              </button>
+          </div>
       </div>
-      <div class="col-md-4">
-        <div class="stat-card">
-          <div class="stat-label">Pending Fee</div>
-          <div id="feePendingDisplay" class="stat-value text-danger">₹0</div>
-        </div>
-      </div>
-    </div>
 
-    <div class="panel">
-      <h3 class="h5 fw-bold">Set Total Fee</h3>
-      <p class="muted">The total fee cannot be less than the amount already paid.</p>
+  </div>
 
-      <form id="totalFeeForm">
-        <div class="row g-3 align-items-end">
-          <div class="col-md-8">
-            <label for="totalFeeInput" class="form-label">Total Course Fee (₹)</label>
-            <input id="totalFeeInput" type="number" class="form-control"
-              min="0" step="0.01" required>
-          </div>
-          <div class="col-md-4">
-            <button type="submit" class="btn btn-primary w-100">Save Total Fee</button>
-          </div>
-        </div>
-      </form>
-    </div>
+  <div class="panel">
 
-    <div class="panel">
-      <h3 class="h5 fw-bold">Record Payment</h3>
-      <p class="muted">Record each payment received from the selected student.</p>
-
-      <form id="feePaymentForm">
-        <div class="row g-3">
-          <div class="col-md-6">
-            <label for="paymentAmount" class="form-label">Payment Amount (₹)</label>
-            <input id="paymentAmount" type="number" class="form-control"
-              min="0.01" step="0.01" required>
-          </div>
-          <div class="col-md-6">
-            <label for="paymentDate" class="form-label">Payment Date</label>
-            <input id="paymentDate" type="date" class="form-control" required>
-          </div>
-          <div class="col-md-6">
-            <label for="paymentMethod" class="form-label">Payment Method</label>
-            <select id="paymentMethod" class="form-select" required>
-              <option value="Cash">Cash</option>
-              <option value="UPI">UPI</option>
-              <option value="Bank Transfer">Bank Transfer</option>
-              <option value="Card">Card</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div class="col-md-6">
-            <label for="paymentNote" class="form-label">Note (Optional)</label>
-            <input id="paymentNote" type="text" class="form-control"
-              maxlength="200" placeholder="Receipt number or remarks">
-          </div>
-        </div>
-        <button type="submit" id="recordPaymentButton" class="btn btn-success mt-3">
-          Record Payment
-        </button>
-      </form>
-    </div>
-
-    <div class="panel">
-      <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
-        <div>
-          <h3 class="h5 fw-bold mb-1">Payment History</h3>
-          <p class="muted mb-0">Recorded payments for the selected student.</p>
-        </div>
-        <p>please tap refresh btn before record payment</p>
-        <button type="button" id="refreshFeeDetails" class="btn btn-outline-primary">
-          Refresh
-        </button>
+      <div class="mb-3">
+          <h3 class="mb-1">Payment History</h3>
+          <p class="muted mb-0">
+              Select a payment to generate its receipt.
+          </p>
       </div>
 
       <div class="table-responsive">
-        <table class="table table-hover">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Amount</th>
-              <th>Method</th>
-              <th>Note</th>
-            </tr>
-          </thead>
-          <tbody id="feePaymentsBody">
-            <tr><td colspan="4" class="empty">Select a student to view payments.</td></tr>
-          </tbody>
-        </table>
+          <table class="table table-hover">
+              <thead>
+                  <tr>
+                      <th>Date</th>
+                      <th>Amount</th>
+                      <th>Payment Method</th>
+                      <th>Note</th>
+                      <th>Receipt</th>
+                  </tr>
+              </thead>
+
+              <tbody id="receiptPaymentsBody">
+                  <tr>
+                      <td colspan="5" class="empty">
+                          Select a student to view payments.
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
       </div>
-    </div>
+
   </div>
+
+  <div class="panel">
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+          <div>
+              <h3 class="mb-1">Receipt Preview</h3>
+              <p class="muted mb-0">
+                  Preview the selected receipt before downloading.
+              </p>
+          </div>
+
+          <button class="btn btn-primary"
+                  id="downloadReceiptPdf"
+                  type="button"
+                  disabled>
+              <i class="fas fa-file-pdf me-2"></i>
+              Download PDF
+          </button>
+      </div>
+
+      <div id="receiptPreview" class="receipt-preview">
+
+          <div class="text-center py-5">
+              <i class="fas fa-receipt fa-3x mb-3"
+                 style="color:#5145e5"></i>
+
+              <h4>No Receipt Selected</h4>
+
+              <p class="text-muted mb-0">
+                  Select a payment above to preview its receipt.
+              </p>
+          </div>
+
+      </div>
+
+  </div>
+
 </section>
 
-        <!-- Admissions -->
+        <!-- ADMISSIONS -->
         <section id="page-admissions" class="page-section">
           <div class="panel">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
@@ -1173,7 +1306,7 @@
           </div>
         </section>
 
-        <!-- Courses -->
+        <!-- COURSES -->
         <section id="page-courses" class="page-section">
           <div class="panel">
             <h2 class="h5 fw-bold mb-1" id="courseFormHeading">Add Course</h2>
@@ -1182,28 +1315,34 @@
 
             <form id="courseForm">
               <input type="hidden" id="courseMongoId">
+
               <div class="row g-3">
                 <div class="col-md-6">
                   <label for="courseName" class="form-label">Course Name</label>
                   <input id="courseName" class="form-control" required maxlength="120">
                 </div>
+
                 <div class="col-md-6">
                   <label for="courseCategory" class="form-label">Category</label>
                   <input id="courseCategory" class="form-control" required maxlength="80" placeholder="Spoken English, School English...">
                 </div>
+
                 <div class="col-md-6">
                   <label for="courseDuration" class="form-label">Duration</label>
                   <input id="courseDuration" class="form-control" maxlength="100">
                 </div>
+
                 <div class="col-md-6">
                   <label for="courseFee" class="form-label">Fee</label>
                   <input id="courseFee" class="form-control" type="number" min="0" value="0">
                 </div>
+
                 <div class="col-12">
                   <label for="courseDescription" class="form-label">Description</label>
                   <textarea id="courseDescription" class="form-control" rows="3" maxlength="1000"></textarea>
                 </div>
               </div>
+
               <div class="d-flex gap-2 mt-3">
                 <button class="btn btn-primary" id="saveCourseButton" type="submit">Add Course</button>
                 <button class="btn btn-outline-secondary hidden" id="cancelCourseEdit" type="button">Cancel Edit</button>
@@ -1216,6 +1355,7 @@
               <h2 class="h5 fw-bold mb-0">All Courses</h2>
               <button id="refreshCourses" class="btn btn-outline-primary">Refresh</button>
             </div>
+
             <div class="table-responsive">
               <table class="table table-hover">
                 <thead>
@@ -1229,7 +1369,7 @@
           </div>
         </section>
 
-        <!-- Change password -->
+        <!-- PASSWORD -->
         <section id="page-password" class="page-section">
           <div class="panel" style="max-width:600px">
             <h2 class="h5 fw-bold">Change Admin Password</h2>
@@ -1241,18 +1381,22 @@
                 <label for="currentPassword" class="form-label">Current Password</label>
                 <input id="currentPassword" class="form-control" type="password" required autocomplete="current-password">
               </div>
+
               <div class="mb-3">
                 <label for="newPassword" class="form-label">New Password</label>
                 <input id="newPassword" class="form-control" type="password" minlength="8" required autocomplete="new-password">
               </div>
+
               <div class="mb-3">
                 <label for="confirmPassword" class="form-label">Confirm New Password</label>
                 <input id="confirmPassword" class="form-control" type="password" minlength="8" required autocomplete="new-password">
               </div>
+
               <button class="btn btn-primary" type="submit">Update Password</button>
             </form>
           </div>
         </section>
+
       </div>
     </main>
   </div>
@@ -1260,14 +1404,15 @@
   <script>
     const API = window.location.origin;
     const $ = id => document.getElementById(id);
-    
+
     let studentsCache = [];
     let coursesCache = [];
+    let notificationsCache = [];
     let adminInfo = null;
     let setupMode = false;
     let selectedFeeStudentId = "";
     let currentFeeData = null;
-    
+
     function escapeHTML(value) {
       return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -1277,7 +1422,7 @@
         "'": "&#39;"
       })[char]);
     }
-    
+
     function showMessage(id, message, type = "danger") {
       const element = $(id);
       if (!element) return;
@@ -1285,14 +1430,14 @@
       element.textContent = message;
       element.classList.remove("hidden");
     }
-    
+
     function hideMessage(id) {
       $(id)?.classList.add("hidden");
     }
-    
+
     async function api(path, options = {}) {
       let response;
-    
+
       try {
         response = await fetch(API + path, {
           ...options,
@@ -1306,9 +1451,9 @@
         console.error("Network error:", error);
         throw new Error("Backend se connection nahi ho raha. Server aur network check karo.");
       }
-    
+
       const data = await response.json().catch(() => ({}));
-    
+
       if (!response.ok || data.success === false) {
         if (
           response.status === 401 &&
@@ -1318,19 +1463,19 @@
         ) {
           showLogin();
         }
-    
+
         console.error("API error:", { path, status: response.status, response: data });
         throw new Error(data.message || `Request failed with status ${response.status}`);
       }
-    
+
       return data;
     }
-    
+
     function showLogin() {
       $("loginScreen").classList.remove("hidden");
       $("adminApp").classList.add("hidden");
     }
-    
+
     function showAdmin() {
       $("loginScreen").classList.add("hidden");
       $("adminApp").classList.remove("hidden");
@@ -1338,7 +1483,7 @@
       $("adminEmail").textContent = adminInfo?.email || "";
       loadDashboard();
     }
-    
+
     async function checkSession() {
       try {
         const data = await api("/api/admin/me");
@@ -1348,7 +1493,7 @@
         try {
           const status = await api("/api/admin/setup-status");
           setupMode = Boolean(status.setupRequired);
-    
+
           $("signupNameWrap").classList.toggle("hidden", !setupMode);
           $("loginHeading").textContent = setupMode ? "Create Admin Account" : "Admin Login";
           $("loginDescription").textContent = setupMode
@@ -1358,60 +1503,58 @@
         } catch (setupError) {
           showMessage("loginMessage", setupError.message);
         }
-    
+
         showLogin();
       }
     }
-    
+
     $("loginForm").addEventListener("submit", async event => {
       event.preventDefault();
       hideMessage("loginMessage");
-    
+
       const email = $("loginEmail").value.trim();
       const password = $("loginPassword").value;
       const path = setupMode ? "/api/admin/signup" : "/api/admin/login";
       const payload = { email, password };
-    
+
       if (setupMode) payload.name = $("signupName").value.trim();
-    
+
       try {
         const data = await api(path, {
           method: "POST",
           body: JSON.stringify(payload)
         });
-    
+
         adminInfo = data.admin;
         showAdmin();
       } catch (error) {
         showMessage("loginMessage", error.message);
       }
     });
-    
+
     $("logoutButton").addEventListener("click", async () => {
       try {
         await api("/api/admin/logout", { method: "POST" });
       } catch (error) {
         console.error(error);
       }
-    
+
       adminInfo = null;
       showLogin();
     });
-    
+
     $("deleteAdminAccountBtn").addEventListener("click", async () => {
       const password = prompt("Enter your current admin password to delete your account.");
       if (!password) return;
-    
-      if (!confirm("Are you sure? Your admin account will be permanently deleted.")) {
-        return;
-      }
-    
+
+      if (!confirm("Are you sure? Your admin account will be permanently deleted.")) return;
+
       try {
         const data = await api("/api/admin/delete-account", {
           method: "DELETE",
           body: JSON.stringify({ password })
         });
-    
+
         alert(data.message || "Admin account deleted successfully.");
         adminInfo = null;
         setupMode = true;
@@ -1421,47 +1564,55 @@
         alert(error.message || "Unable to delete account.");
       }
     });
-    
+
     const pageTitles = {
       overview: "Overview",
       students: "Student Accounts",
+      notifications: "Notifications",
       registered: "Registered Students",
       fees: "Fee Management",
+      receipts: "Fee Receipts",
       admissions: "Admissions",
       courses: "Courses",
+      syllabus: "Manage Syllabus",
       password: "Change Password"
+      
     };
-    
+
     function navigate(page) {
       if (!pageTitles[page]) return;
-    
+
       document.querySelectorAll(".page-section").forEach(section => {
         section.classList.remove("active");
       });
-    
+
       document.querySelectorAll("[data-page]").forEach(button => {
         button.classList.toggle("active", button.dataset.page === page);
       });
-    
+
       $("page-" + page).classList.add("active");
       $("pageTitle").textContent = pageTitles[page];
-    
+
       if (page === "overview") loadDashboard();
       if (page === "students") loadStudents();
+      if (page === "notifications") loadNotifications();
       if (page === "registered") loadRegisteredStudents();
       if (page === "fees") loadFeeStudents();
       if (page === "admissions") loadAdmissions();
       if (page === "courses") loadCourses();
+      if (page === "receipts")  loadFeeReceipts();
+      if (page === "syllabus") loadSyllabus();
+
     }
-    
+
     document.querySelectorAll("[data-page]").forEach(button => {
       button.addEventListener("click", () => navigate(button.dataset.page));
     });
-    
+
     document.querySelectorAll("[data-go]").forEach(button => {
       button.addEventListener("click", () => navigate(button.dataset.go));
     });
-    
+
     async function loadDashboard() {
       try {
         const [studentData, admissionData, courseData] = await Promise.all([
@@ -1469,9 +1620,9 @@
           api("/api/admin/admissions"),
           api("/api/courses")
         ]);
-    
+
         const students = studentData.students || [];
-    
+
         $("totalStudents").textContent = students.length;
         $("totalRegistered").textContent = students.filter(
           student => student.registrationCompleted === true
@@ -1483,10 +1634,10 @@
         console.error("Dashboard:", error.message);
       }
     }
-    
+
     function resetStudentForm(options = {}) {
       const { keepCredentials = false } = options;
-    
+
       $("studentForm").reset();
       $("studentMongoId").value = "";
       $("studentFormHeading").textContent = "Create Student Account";
@@ -1496,62 +1647,59 @@
       $("studentPasswordWrap").classList.remove("hidden");
       $("studentLoginId").required = true;
       $("studentTemporaryPassword").required = true;
-    
+
       hideMessage("studentMessage");
-    
+
       if (!keepCredentials) {
         $("createdCredentials").classList.add("hidden");
         $("createdCredentials").textContent = "";
       }
     }
-    
+
     $("cancelStudentEdit").addEventListener("click", resetStudentForm);
-    
+
     $("studentForm").addEventListener("submit", async event => {
       event.preventDefault();
-    
+
       hideMessage("studentMessage");
       $("createdCredentials").classList.add("hidden");
-    
+
       const id = $("studentMongoId").value;
       const fullName = $("studentFullName").value.trim();
       const email = $("studentEmail").value.trim();
-    
+
       if (!fullName || !email) {
         showMessage("studentMessage", "Please enter student name and email.");
         return;
       }
-    
+
       const button = $("saveStudentButton");
       button.disabled = true;
-    
+
       try {
         if (id) {
           await api(`/api/admin/students/${encodeURIComponent(id)}`, {
             method: "PUT",
             body: JSON.stringify({ fullName, email })
           });
-    
+
           resetStudentForm();
           showMessage("studentMessage", "Student account updated successfully.", "success");
-    
+
           await loadStudents();
           await loadDashboard();
           await loadRegisteredStudents();
           return;
         }
-    
+
         const studentId = $("studentLoginId").value.trim();
         const temporaryPassword = $("studentTemporaryPassword").value;
-    
+
         if (!studentId || temporaryPassword.length < 8) {
-          showMessage(
-            "studentMessage",
-            "Enter a login ID and a temporary password of at least 8 characters."
-          );
+          showMessage("studentMessage", "Enter a login ID and a temporary password of at least 8 characters.");
           return;
         }
-    
+
         const data = await api("/api/admin/students", {
           method: "POST",
           body: JSON.stringify({
@@ -1561,9 +1709,9 @@
             temporaryPassword
           })
         });
-    
+
         const credentials = data.credentials;
-    
+
         $("studentForm").reset();
         $("studentMongoId").value = "";
         $("studentFormHeading").textContent = "Create Student Account";
@@ -1573,20 +1721,16 @@
         $("studentPasswordWrap").classList.remove("hidden");
         $("studentLoginId").required = true;
         $("studentTemporaryPassword").required = true;
-    
+
         if (credentials?.studentId && credentials?.temporaryPassword) {
           $("createdCredentials").textContent =
             `Account created successfully. Login ID: ${credentials.studentId}. Temporary password: ${credentials.temporaryPassword}. Share these credentials securely with the student.`;
           $("createdCredentials").classList.remove("hidden");
         } else {
           $("createdCredentials").classList.add("hidden");
-          showMessage(
-            "studentMessage",
-            "Student account was created, but the server did not return credentials. Check the backend response.",
-            "warning"
-          );
+          showMessage("studentMessage", "Student account was created, but the server did not return credentials. Check the backend response.");
         }
-    
+
         await loadStudents();
         await loadDashboard();
       } catch (error) {
@@ -1595,25 +1739,25 @@
         button.disabled = false;
       }
     });
-    
+
     async function loadStudents() {
       const body = $("studentsBody");
       body.innerHTML = '<tr><td colspan="6" class="empty">Loading...</td></tr>';
-    
+
       try {
         const data = await api("/api/admin/students");
         studentsCache = data.students || [];
         body.innerHTML = "";
-    
+
         if (!studentsCache.length) {
           body.innerHTML = '<tr><td colspan="6" class="empty">No student accounts found.</td></tr>';
           return;
         }
-    
+
         studentsCache.forEach(student => {
           const row = document.createElement("tr");
           const active = student.isActive !== false;
-    
+
           row.innerHTML = `
             <td>${escapeHTML(student.fullName || "—")}</td>
             <td>${escapeHTML(student.email || "—")}</td>
@@ -1627,24 +1771,22 @@
               <button class="btn btn-sm btn-outline-danger" data-delete-student="${escapeHTML(student._id)}">Delete</button>
             </td>
           `;
-    
+
           body.appendChild(row);
         });
       } catch (error) {
         body.innerHTML = `<tr><td colspan="6" class="text-danger">${escapeHTML(error.message)}</td></tr>`;
       }
     }
-    
+
     $("studentsBody").addEventListener("click", async event => {
       const editButton = event.target.closest("[data-edit-student]");
       const deleteButton = event.target.closest("[data-delete-student]");
-    
+
       if (editButton) {
-        const student = studentsCache.find(
-          item => item._id === editButton.dataset.editStudent
-        );
+        const student = studentsCache.find(item => item._id === editButton.dataset.editStudent);
         if (!student) return;
-    
+
         $("studentMongoId").value = student._id;
         $("studentFullName").value = student.fullName || "";
         $("studentEmail").value = student.email || "";
@@ -1659,20 +1801,16 @@
         $("studentForm").scrollIntoView({ behavior: "smooth" });
         return;
       }
-    
+
       if (deleteButton) {
         const id = deleteButton.dataset.deleteStudent;
         const student = studentsCache.find(item => item._id === id);
-    
-        if (!id || !confirm(
-          `Delete student account for ${student?.fullName || "this student"}? This cannot be undone.`
-        )) return;
-    
+
+        if (!id || !confirm(`Delete student account for ${student?.fullName || "this student"}? This cannot be undone.`)) return;
+
         try {
-          await api(`/api/admin/students/${encodeURIComponent(id)}`, {
-            method: "DELETE"
-          });
-    
+          await api(`/api/admin/students/${encodeURIComponent(id)}`, { method: "DELETE" });
+
           resetStudentForm();
           await loadStudents();
           await loadDashboard();
@@ -1683,50 +1821,49 @@
         }
       }
     });
-    
+
     function formatDate(value, includeTime = false) {
       if (!value) return "—";
       const date = new Date(value);
       if (Number.isNaN(date.getTime())) return "—";
-    
+
       return includeTime
         ? date.toLocaleString("en-IN")
         : date.toLocaleDateString("en-IN");
     }
-    
+
     async function loadRegisteredStudents() {
       const body = $("registeredStudentsBody");
       body.innerHTML = '<tr><td colspan="6" class="empty">Loading registered students...</td></tr>';
       $("registeredProfilePanel").classList.add("hidden");
-    
+
       try {
         const data = await api("/api/admin/students");
         studentsCache = data.students || [];
-    
+
         const registeredStudents = Array.isArray(data.registeredStudents)
           ? data.registeredStudents
           : studentsCache.filter(student => student.registrationCompleted === true);
-    
+
         body.innerHTML = "";
-    
+
         if (!registeredStudents.length) {
           body.innerHTML = '<tr><td colspan="6" class="empty">No completed registrations found.</td></tr>';
           return;
         }
-    
+
         registeredStudents.forEach(student => {
           const row = document.createElement("tr");
           const nameCell = document.createElement("td");
           const nameButton = document.createElement("button");
-    
+
           nameButton.type = "button";
           nameButton.className = "btn btn-link p-0 text-decoration-none fw-semibold";
           nameButton.textContent = student.fullName || "Unnamed Student";
           nameButton.dataset.viewRegistered = student._id;
           nameCell.appendChild(nameButton);
-    
           row.appendChild(nameCell);
-    
+
           [
             student.studentId || "—",
             student.email || "—",
@@ -1738,50 +1875,50 @@
             cell.textContent = value;
             row.appendChild(cell);
           });
-    
+
           body.appendChild(row);
         });
       } catch (error) {
         body.innerHTML = `<tr><td colspan="6" class="text-danger">${escapeHTML(error.message)}</td></tr>`;
       }
     }
-    
+
     $("registeredStudentsBody").addEventListener("click", async event => {
       const button = event.target.closest("[data-view-registered]");
       if (!button) return;
-    
+
       const studentId = button.dataset.viewRegistered;
       const panel = $("registeredProfilePanel");
       const content = $("registeredProfileContent");
-    
+
       panel.classList.remove("hidden");
       content.innerHTML = '<div class="col-12 muted">Loading student profile...</div>';
       $("registeredProfileName").textContent = "Student Profile";
-    
+
       try {
         const data = await api(`/api/admin/students/${encodeURIComponent(studentId)}`);
         const student = data.student;
-    
+
         if (!student) throw new Error("Student profile not found.");
-    
+
         $("registeredProfileName").textContent = student.fullName || "Student Profile";
         content.innerHTML = "";
-    
+
         if (student.profileImage && /^https?:\/\//i.test(student.profileImage)) {
           const imageColumn = document.createElement("div");
           imageColumn.className = "col-12";
-    
+
           const image = document.createElement("img");
           image.src = student.profileImage;
           image.alt = "Student profile";
           image.className = "profile-avatar";
           image.referrerPolicy = "no-referrer";
           image.onerror = () => image.remove();
-    
+
           imageColumn.appendChild(image);
           content.appendChild(imageColumn);
         }
-    
+
         const profileFields = [
           ["Full Name", student.fullName],
           ["Student Login ID", student.studentId],
@@ -1804,30 +1941,30 @@
           ["Account Created", formatDate(student.createdAt, true)],
           ["Last Updated", formatDate(student.updatedAt, true)]
         ];
-    
+
         profileFields.forEach(([label, value]) => {
           const column = document.createElement("div");
           column.className = "col-md-6 col-xl-4";
-    
+
           const item = document.createElement("div");
           item.className = "profile-item";
-    
+
           const labelElement = document.createElement("div");
           labelElement.className = "profile-label";
           labelElement.textContent = label;
-    
+
           const valueElement = document.createElement("div");
           valueElement.className = "profile-value";
           valueElement.textContent =
             value !== undefined && value !== null && value !== ""
               ? String(value)
               : "Not provided";
-    
+
           item.append(labelElement, valueElement);
           column.appendChild(item);
           content.appendChild(column);
         });
-    
+
         panel.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (error) {
         content.innerHTML = "";
@@ -1837,31 +1974,31 @@
         content.appendChild(errorBox);
       }
     });
-    
+
     $("refreshStudents").addEventListener("click", loadStudents);
     $("refreshRegisteredButton").addEventListener("click", loadRegisteredStudents);
-    
+
     $("closeRegisteredProfile").addEventListener("click", () => {
       $("registeredProfilePanel").classList.add("hidden");
     });
-    
+
     async function loadAdmissions() {
       const body = $("admissionsBody");
       body.innerHTML = '<tr><td colspan="5" class="empty">Loading...</td></tr>';
-    
+
       try {
         const data = await api("/api/admin/admissions");
         const admissions = data.admissions || [];
         body.innerHTML = "";
-    
+
         if (!admissions.length) {
           body.innerHTML = '<tr><td colspan="5" class="empty">No admission enquiries found.</td></tr>';
           return;
         }
-    
+
         admissions.forEach(admission => {
           const row = document.createElement("tr");
-    
+
           [
             admission.name,
             admission.phone,
@@ -1873,16 +2010,16 @@
             cell.textContent = value || "—";
             row.appendChild(cell);
           });
-    
+
           body.appendChild(row);
         });
       } catch (error) {
         body.innerHTML = `<tr><td colspan="5" class="text-danger">${escapeHTML(error.message)}</td></tr>`;
       }
     }
-    
+
     $("refreshAdmissions").addEventListener("click", loadAdmissions);
-    
+
     function resetCourseForm() {
       $("courseForm").reset();
       $("courseMongoId").value = "";
@@ -1892,21 +2029,21 @@
       $("cancelCourseEdit").classList.add("hidden");
       hideMessage("courseMessage");
     }
-    
+
     $("cancelCourseEdit").addEventListener("click", resetCourseForm);
-    
+
     $("courseForm").addEventListener("submit", async event => {
       event.preventDefault();
       hideMessage("courseMessage");
-    
+
       const id = $("courseMongoId").value;
       const fee = Number($("courseFee").value);
-    
+
       if (!Number.isFinite(fee) || fee < 0) {
         showMessage("courseMessage", "Enter a valid course fee.");
         return;
       }
-    
+
       const payload = {
         name: $("courseName").value.trim(),
         category: $("courseCategory").value.trim(),
@@ -1914,7 +2051,7 @@
         fee,
         description: $("courseDescription").value.trim()
       };
-    
+
       try {
         await api(
           id ? `/api/admin/courses/${encodeURIComponent(id)}` : "/api/admin/courses",
@@ -1923,7 +2060,7 @@
             body: JSON.stringify(payload)
           }
         );
-    
+
         resetCourseForm();
         showMessage("courseMessage", id ? "Course updated." : "Course added.", "success");
         await loadCourses();
@@ -1932,24 +2069,24 @@
         showMessage("courseMessage", error.message);
       }
     });
-    
+
     async function loadCourses() {
       const body = $("coursesBody");
       body.innerHTML = '<tr><td colspan="5" class="empty">Loading...</td></tr>';
-    
+
       try {
         const data = await api("/api/courses");
         coursesCache = data.courses || [];
         body.innerHTML = "";
-    
+
         if (!coursesCache.length) {
           body.innerHTML = '<tr><td colspan="5" class="empty">No courses found.</td></tr>';
           return;
         }
-    
+
         coursesCache.forEach(course => {
           const row = document.createElement("tr");
-    
+
           row.innerHTML = `
             <td>${escapeHTML(course.name || course.title || "—")}</td>
             <td>${escapeHTML(course.category || "—")}</td>
@@ -1960,22 +2097,22 @@
               <button class="btn btn-sm btn-outline-danger" data-delete-course="${escapeHTML(course._id)}">Delete</button>
             </td>
           `;
-    
+
           body.appendChild(row);
         });
       } catch (error) {
         body.innerHTML = `<tr><td colspan="5" class="text-danger">${escapeHTML(error.message)}</td></tr>`;
       }
     }
-    
+
     $("coursesBody").addEventListener("click", async event => {
       const editButton = event.target.closest("[data-edit-course]");
       const deleteButton = event.target.closest("[data-delete-course]");
-    
+
       if (editButton) {
         const course = coursesCache.find(item => item._id === editButton.dataset.editCourse);
         if (!course) return;
-    
+
         $("courseMongoId").value = course._id;
         $("courseName").value = course.name || course.title || "";
         $("courseCategory").value = course.category || "";
@@ -1988,20 +2125,15 @@
         $("courseForm").scrollIntoView({ behavior: "smooth" });
         return;
       }
-    
+
       if (deleteButton) {
         const id = deleteButton.dataset.deleteCourse;
         const course = coursesCache.find(item => item._id === id);
-    
-        if (!id || !confirm(`Delete course "${course?.name || course?.title || ""}"?`)) {
-          return;
-        }
-    
+
+        if (!id || !confirm(`Delete course "${course?.name || course?.title || ""}"?`)) return;
+
         try {
-          await api(`/api/admin/courses/${encodeURIComponent(id)}`, {
-            method: "DELETE"
-          });
-    
+          await api(`/api/admin/courses/${encodeURIComponent(id)}`, { method: "DELETE" });
           await loadCourses();
           await loadDashboard();
         } catch (error) {
@@ -2009,9 +2141,9 @@
         }
       }
     });
-    
+
     $("refreshCourses").addEventListener("click", loadCourses);
-    
+
     function formatINR(value) {
       return new Intl.NumberFormat("en-IN", {
         style: "currency",
@@ -2019,26 +2151,26 @@
         maximumFractionDigits: 2
       }).format(Number(value) || 0);
     }
-    
+
     function localDateInputValue() {
       const now = new Date();
       const offset = now.getTimezoneOffset() * 60000;
       return new Date(now.getTime() - offset).toISOString().slice(0, 10);
     }
-    
+
     async function loadFeeStudents() {
       const select = $("feeStudentSelect");
       const previousId = selectedFeeStudentId || select.value;
-    
+
       select.innerHTML = '<option value="">Loading students...</option>';
       hideMessage("feeMessage");
-    
+
       try {
         const data = await api("/api/admin/students");
         const students = data.students || [];
-    
+
         select.innerHTML = '<option value="">Select a student</option>';
-    
+
         students.forEach(student => {
           const option = document.createElement("option");
           option.value = student._id;
@@ -2046,7 +2178,7 @@
             `${student.fullName || "Unnamed"} (${student.studentId || "No Login ID"})`;
           select.appendChild(option);
         });
-    
+
         if (!students.length) {
           select.innerHTML = '<option value="">No students found</option>';
           $("feeDetailsPanel").classList.add("hidden");
@@ -2054,11 +2186,11 @@
           currentFeeData = null;
           return;
         }
-    
+
         select.value = students.some(student => student._id === previousId)
           ? previousId
           : "";
-    
+
         if (select.value) {
           selectedFeeStudentId = select.value;
           await loadSelectedStudentFees();
@@ -2074,66 +2206,66 @@
         showMessage("feeMessage", error.message);
       }
     }
-    
+
     async function loadSelectedStudentFees() {
       const id = $("feeStudentSelect").value;
-    
+
       if (!id) {
         selectedFeeStudentId = "";
         currentFeeData = null;
         $("feeDetailsPanel").classList.add("hidden");
         return;
       }
-    
+
       selectedFeeStudentId = id;
       $("feeDetailsPanel").classList.remove("hidden");
       hideMessage("feeMessage");
-    
+
       try {
         const data = await api(`/api/admin/students/${encodeURIComponent(id)}/fees`);
-    
+
         if (selectedFeeStudentId !== id) return;
-    
+
         currentFeeData = data.fees || {
           totalFee: 0,
           paidAmount: 0,
           pendingFee: 0,
           payments: []
         };
-    
+
         renderFeeDetails();
       } catch (error) {
         showMessage("feeMessage", error.message);
       }
     }
-    
+
     function renderFeeDetails() {
       if (!currentFeeData) return;
-    
+
       const totalFee = Math.max(0, Number(currentFeeData.totalFee) || 0);
       const paidAmount = Math.max(0, Number(currentFeeData.paidAmount) || 0);
       const pendingFee = Math.max(0, totalFee - paidAmount);
-    
+
       $("feeTotalDisplay").textContent = formatINR(totalFee);
       $("feePaidDisplay").textContent = formatINR(paidAmount);
       $("feePendingDisplay").textContent = formatINR(pendingFee);
       $("totalFeeInput").value = totalFee;
       $("paymentAmount").max = pendingFee;
       $("recordPaymentButton").disabled = pendingFee <= 0;
-    
+
       const body = $("feePaymentsBody");
       const payments = [...(currentFeeData.payments || [])].reverse();
-    
+
       body.innerHTML = "";
-    
+
       if (!payments.length) {
         body.innerHTML = '<tr><td colspan="4" class="empty">No payments recorded yet.</td></tr>';
         return;
       }
-    
+
       payments.forEach(payment => {
         const row = document.createElement("tr");
-    
+
         [
           formatDate(payment.paymentDate || payment.date),
           formatINR(payment.amount),
@@ -2144,49 +2276,49 @@
           cell.textContent = value;
           row.appendChild(cell);
         });
-    
+
         body.appendChild(row);
       });
     }
-    
+
     $("feeStudentSelect").addEventListener("change", async () => {
       selectedFeeStudentId = $("feeStudentSelect").value;
       currentFeeData = null;
-    
+
       if (!selectedFeeStudentId) {
         $("feeDetailsPanel").classList.add("hidden");
         return;
       }
-    
+
       await loadSelectedStudentFees();
     });
-    
+
     $("refreshFeeStudents").addEventListener("click", loadFeeStudents);
     $("refreshFeeDetails").addEventListener("click", loadSelectedStudentFees);
-    
+
     $("totalFeeForm").addEventListener("submit", async event => {
       event.preventDefault();
       hideMessage("feeMessage");
-    
+
       const id = selectedFeeStudentId;
       const totalFee = Number($("totalFeeInput").value);
-    
+
       if (!id) {
         showMessage("feeMessage", "Please select a student.");
         return;
       }
-    
+
       if (!Number.isFinite(totalFee) || totalFee < 0) {
         showMessage("feeMessage", "Enter a valid total fee.");
         return;
       }
-    
+
       try {
         const data = await api(`/api/admin/students/${encodeURIComponent(id)}/fees`, {
           method: "PUT",
           body: JSON.stringify({ totalFee })
         });
-    
+
         currentFeeData = data.fees;
         renderFeeDetails();
         showMessage("feeMessage", data.message || "Total fee saved.", "success");
@@ -2194,46 +2326,46 @@
         showMessage("feeMessage", error.message);
       }
     });
-    
+
     $("paymentDate").value = localDateInputValue();
-    
+
     $("feePaymentForm").addEventListener("submit", async event => {
       event.preventDefault();
       hideMessage("feeMessage");
-    
+
       const id = selectedFeeStudentId;
       const amount = Number($("paymentAmount").value);
       const paymentDate = $("paymentDate").value;
       const method = $("paymentMethod").value;
       const note = $("paymentNote").value.trim();
-    
+
       if (!id) {
         showMessage("feeMessage", "Please select a student.");
         return;
       }
-    
+
       if (!Number.isFinite(amount) || amount <= 0) {
         showMessage("feeMessage", "Payment amount must be greater than zero.");
         return;
       }
-    
+
       const totalFee = Number(currentFeeData?.totalFee) || 0;
       const paidAmount = Number(currentFeeData?.paidAmount) || 0;
       const pendingFee = Math.max(0, totalFee - paidAmount);
-    
+
       if (amount > pendingFee) {
         showMessage("feeMessage", `Payment cannot exceed the pending fee of ${formatINR(pendingFee)}.`);
         return;
       }
-    
+
       if (!paymentDate) {
         showMessage("feeMessage", "Please select the payment date.");
         return;
       }
-    
+
       const button = $("recordPaymentButton");
       button.disabled = true;
-    
+
       try {
         const data = await api(
           `/api/admin/students/${encodeURIComponent(id)}/fees/payments`,
@@ -2242,14 +2374,14 @@
             body: JSON.stringify({ amount, paymentDate, method, note })
           }
         );
-    
+
         currentFeeData = data.fees;
         renderFeeDetails();
-    
+
         $("feePaymentForm").reset();
         $("paymentDate").value = localDateInputValue();
         $("paymentMethod").value = "Cash";
-    
+
         showMessage("feeMessage", data.message || "Payment recorded successfully.", "success");
       } catch (error) {
         showMessage("feeMessage", error.message);
@@ -2259,39 +2391,1486 @@
         button.disabled = Math.max(0, total - paid) <= 0;
       }
     });
-    
+
     $("passwordForm").addEventListener("submit", async event => {
       event.preventDefault();
       hideMessage("passwordMessage");
-    
+
       const currentPassword = $("currentPassword").value;
       const newPassword = $("newPassword").value;
       const confirmPassword = $("confirmPassword").value;
-    
+
       if (newPassword.length < 8) {
         showMessage("passwordMessage", "New password must be at least 8 characters.");
         return;
       }
-    
+
       if (newPassword !== confirmPassword) {
         showMessage("passwordMessage", "New password and confirmation do not match.");
         return;
       }
-    
+
       try {
         const data = await api("/api/admin/change-password", {
           method: "POST",
           body: JSON.stringify({ currentPassword, newPassword })
         });
-    
+
         showMessage("passwordMessage", data.message || "Password updated.", "success");
         $("passwordForm").reset();
       } catch (error) {
         showMessage("passwordMessage", error.message);
       }
     });
-    
+
+    // ========================================
+    // NOTIFICATION MANAGEMENT
+    // ========================================
+
+    function resetNotificationForm() {
+      $("notificationForm").reset();
+      $("notificationMongoId").value = "";
+      $("notificationFormHeading").textContent = "Create Notification";
+      $("saveNotificationButton").textContent = "Publish Notification";
+      $("cancelNotificationEdit").classList.add("hidden");
+      hideMessage("notificationMessage");
+    }
+
+    async function loadNotifications() {
+      const body = $("notificationsBody");
+
+      body.innerHTML = `
+        <tr>
+          <td colspan="5" class="empty">Loading notifications...</td>
+        </tr>
+      `;
+
+      try {
+        const data = await api("/api/admin/notifications");
+        notificationsCache = data.notifications || [];
+        renderNotifications();
+      } catch (error) {
+        body.innerHTML = `
+          <tr>
+            <td colspan="5" class="empty text-danger">
+              ${escapeHTML(error.message)}
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function renderNotifications() {
+      const body = $("notificationsBody");
+      body.innerHTML = "";
+
+      if (!notificationsCache.length) {
+        body.innerHTML = `
+          <tr>
+            <td colspan="5" class="empty">
+              No notifications found. Create your first notification.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      notificationsCache.forEach(notification => {
+        const row = document.createElement("tr");
+        const active = notification.isActive === true;
+
+        row.innerHTML = `
+          <td><strong>${escapeHTML(notification.title)}</strong></td>
+
+          <td style="min-width:220px;max-width:350px;white-space:normal;">
+            ${escapeHTML(notification.message)}
+          </td>
+
+          <td>
+            <span class="status-badge ${active ? "" : "status-inactive"}">
+              ${active ? "Published" : "Inactive"}
+            </span>
+          </td>
+
+          <td>${formatDate(notification.createdAt)}</td>
+
+          <td class="text-nowrap">
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-primary me-1"
+              data-edit-notification="${escapeHTML(notification._id)}"
+            >Edit</button>
+
+            <button
+              type="button"
+              class="btn btn-sm ${active ? "btn-outline-secondary" : "btn-success"} me-1"
+              data-toggle-notification="${escapeHTML(notification._id)}"
+            >${active ? "Deactivate" : "Publish"}</button>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-danger"
+              data-delete-notification="${escapeHTML(notification._id)}"
+            >Delete</button>
+          </td>
+        `;
+
+        body.appendChild(row);
+      });
+    }
+
+    $("notificationForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      hideMessage("notificationMessage");
+
+      const id = $("notificationMongoId").value;
+      const title = $("notificationTitle").value.trim();
+      const message = $("notificationText").value.trim();
+      const linkText = $("notificationLinkText").value.trim();
+      const linkUrl = $("notificationLinkUrl").value.trim();
+      const isActive = $("notificationIsActive").checked;
+
+      if (!title || !message) {
+        showMessage("notificationMessage", "Please enter notification title and message.");
+        return;
+      }
+
+      if (linkUrl) {
+        try {
+          const parsedUrl = new URL(linkUrl);
+
+          if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+            throw new Error("Invalid URL protocol");
+          }
+        } catch {
+          showMessage("notificationMessage", "Please enter a valid HTTP or HTTPS URL.");
+          return;
+        }
+
+        if (!linkText) {
+          showMessage("notificationMessage", "Please enter button text when providing a URL.");
+          return;
+        }
+      }
+
+      const payload = { title, message, linkText, linkUrl, isActive };
+      const button = $("saveNotificationButton");
+      button.disabled = true;
+
+      try {
+        await api(
+          id
+            ? `/api/admin/notifications/${encodeURIComponent(id)}`
+            : "/api/admin/notifications",
+          {
+            method: id ? "PUT" : "POST",
+            body: JSON.stringify(payload)
+          }
+        );
+
+        resetNotificationForm();
+
+        showMessage(
+          "notificationMessage",
+          id ? "Notification updated successfully." : "Notification created successfully.",
+          "success"
+        );
+
+        await loadNotifications();
+
+      } catch (error) {
+        showMessage("notificationMessage", error.message);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("notificationsBody").addEventListener("click", async event => {
+      const editButton = event.target.closest("[data-edit-notification]");
+      const toggleButton = event.target.closest("[data-toggle-notification]");
+      const deleteButton = event.target.closest("[data-delete-notification]");
+
+      // EDIT
+      if (editButton) {
+        const notification = notificationsCache.find(
+          item => item._id === editButton.dataset.editNotification
+        );
+
+        if (!notification) return;
+
+        $("notificationMongoId").value = notification._id;
+        $("notificationTitle").value = notification.title || "";
+        $("notificationText").value = notification.message || "";
+        $("notificationLinkText").value = notification.linkText || "";
+        $("notificationLinkUrl").value = notification.linkUrl || "";
+        $("notificationIsActive").checked = notification.isActive === true;
+
+        $("notificationFormHeading").textContent = "Edit Notification";
+        $("saveNotificationButton").textContent = "Save Changes";
+        $("cancelNotificationEdit").classList.remove("hidden");
+
+        hideMessage("notificationMessage");
+
+        $("notificationForm").scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+        return;
+      }
+
+      // PUBLISH / DEACTIVATE
+      if (toggleButton) {
+        const id = toggleButton.dataset.toggleNotification;
+
+        const notification = notificationsCache.find(item => item._id === id);
+        if (!notification) return;
+
+        try {
+          await api(`/api/admin/notifications/${encodeURIComponent(id)}`, {
+            method: "PUT",
+            body: JSON.stringify({
+              title: notification.title,
+              message: notification.message,
+              isActive: !notification.isActive
+            })
+          });
+
+          await loadNotifications();
+
+          showMessage(
+            "notificationMessage",
+            notification.isActive
+              ? "Notification deactivated successfully."
+              : "Notification published successfully.",
+            "success"
+          );
+
+        } catch (error) {
+          showMessage("notificationMessage", error.message);
+        }
+
+        return;
+      }
+
+      // DELETE
+      if (deleteButton) {
+        const id = deleteButton.dataset.deleteNotification;
+
+        const notification = notificationsCache.find(item => item._id === id);
+
+        if (!id) return;
+
+        if (!confirm(`Delete notification "${notification?.title || ""}" permanently?`)) {
+          return;
+        }
+
+        try {
+          await api(`/api/admin/notifications/${encodeURIComponent(id)}`, {
+            method: "DELETE"
+          });
+
+          if ($("notificationMongoId").value === id) {
+            resetNotificationForm();
+          }
+
+          await loadNotifications();
+
+          showMessage(
+            "notificationMessage",
+            "Notification deleted successfully.",
+            "success"
+          );
+
+        } catch (error) {
+          showMessage("notificationMessage", error.message);
+        }
+      }
+    });
+
+    $("cancelNotificationEdit").addEventListener("click", resetNotificationForm);
+    $("refreshNotifications").addEventListener("click", loadNotifications);
+
+
+
+// ========================================
+// SYLLABUS MANAGEMENT
+// ========================================
+
+let syllabusCache = [];
+
+// API helper for syllabus requests (including PDF FormData)
+async function syllabusRequest(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        credentials: "include",
+        headers: {
+            Accept: "application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    let data = {};
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error("Server returned an invalid response.");
+    }
+
+    if (!response.ok) {
+        throw new Error(data.message || "Syllabus request failed.");
+    }
+
+    return data;
+}
+
+
+// RESET SYLLABUS FORM
+function resetSyllabusForm() {
+    $("syllabusForm").reset();
+    $("syllabusId").value = "";
+
+    $("syllabusFormHeading").textContent = "Upload New Syllabus";
+    $("saveSyllabusBtn").textContent = "Upload Syllabus";
+
+    $("cancelSyllabusEdit").classList.add("hidden");
+
+    // PDF is compulsory for new uploads
+    $("syllabusPdf").required = true;
+
+    hideMessage("syllabusMessage");
+}
+
+
+// LOAD SYLLABUS RECORDS
+async function loadSyllabus() {
+    const body = $("syllabusTableBody");
+
+    body.innerHTML = `
+        <tr>
+            <td colspan="7" class="text-center">Loading syllabus records...</td>
+        </tr>
+    `;
+
+    try {
+        const data = await syllabusRequest("/api/admin/syllabus");
+
+        syllabusCache = data.syllabuses || [];
+
+        renderSyllabus();
+
+    } catch (error) {
+        body.innerHTML = `
+            <tr>
+                <td colspan="7" class="text-danger text-center">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+
+// RENDER SYLLABUS TABLE
+function renderSyllabus() {
+    const body = $("syllabusTableBody");
+
+    body.innerHTML = "";
+
+    if (!syllabusCache.length) {
+        body.innerHTML = `
+            <tr>
+                <td colspan="7" class="text-center">
+                    No syllabus records found.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    syllabusCache.forEach(syllabus => {
+        const row = document.createElement("tr");
+
+        const published = syllabus.isPublished === true;
+
+        const pdfUrl = /^https:\/\/[^\s]+$/i.test(syllabus.pdfUrl || "")
+            ? syllabus.pdfUrl
+            : "";
+
+        row.innerHTML = `
+            <td>
+                <strong>${escapeHTML(syllabus.title || "—")}</strong>
+            </td>
+
+            <td>${escapeHTML(syllabus.course || "—")}</td>
+
+            <td>${escapeHTML(syllabus.board || "—")}</td>
+
+            <td>${escapeHTML(syllabus.academicSession || "—")}</td>
+
+            <td>
+                <span class="status-badge ${published ? "" : "status-inactive"}">
+                    ${published ? "Published" : "Unpublished"}
+                </span>
+            </td>
+
+            <td>
+                ${
+                    pdfUrl
+                    ? `<a href="${escapeHTML(pdfUrl)}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="btn btn-sm btn-outline-info">
+                          <i class="fas fa-file-pdf"></i> View PDF
+                       </a>`
+                    : "Unavailable"
+                }
+            </td>
+
+            <td class="text-nowrap">
+                <button
+                    type="button"
+                    class="btn btn-sm btn-outline-primary me-1"
+                    data-edit-syllabus="${escapeHTML(syllabus._id)}">
+                    Edit
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-sm ${published ? "btn-outline-secondary" : "btn-success"} me-1"
+                    data-toggle-syllabus="${escapeHTML(syllabus._id)}">
+                    ${published ? "Unpublish" : "Publish"}
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger"
+                    data-delete-syllabus="${escapeHTML(syllabus._id)}">
+                    Delete
+                </button>
+            </td>
+        `;
+
+        body.appendChild(row);
+    });
+}
+
+
+// CREATE / UPDATE SYLLABUS
+$("syllabusForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    hideMessage("syllabusMessage");
+
+    const id = $("syllabusId").value;
+    const pdfFile = $("syllabusPdf").files[0];
+
+    if (!id && !pdfFile) {
+        showMessage("syllabusMessage", "Please select a syllabus PDF.");
+        return;
+    }
+
+    if (pdfFile) {
+        const isPdf =
+            pdfFile.type === "application/pdf" ||
+            pdfFile.name.toLowerCase().endsWith(".pdf");
+
+        if (!isPdf) {
+            showMessage("syllabusMessage", "Only PDF files are allowed.");
+            return;
+        }
+
+        if (pdfFile.size > 10 * 1024 * 1024) {
+            showMessage("syllabusMessage", "PDF size cannot exceed 10 MB.");
+            return;
+        }
+    }
+
+    const formData = new FormData();
+
+    formData.append("title", $("syllabusTitle").value.trim());
+    formData.append("course", $("syllabusCourse").value.trim());
+    formData.append("board", $("syllabusBoard").value.trim());
+    formData.append("academicSession", $("syllabusSession").value.trim());
+    formData.append("description", $("syllabusDescription").value.trim());
+    formData.append("isPublished", $("syllabusPublished").checked ? "true" : "false");
+
+    if (pdfFile) {
+        formData.append("pdf", pdfFile);
+    }
+
+    const button = $("saveSyllabusBtn");
+    button.disabled = true;
+
+    try {
+        const data = await syllabusRequest(
+            id
+                ? `/api/admin/syllabus/${encodeURIComponent(id)}`
+                : "/api/admin/syllabus",
+            {
+                method: id ? "PUT" : "POST",
+                body: formData
+            }
+        );
+
+        resetSyllabusForm();
+
+        showMessage(
+            "syllabusMessage",
+            data.message || (id
+                ? "Syllabus updated successfully."
+                : "Syllabus uploaded successfully."),
+            "success"
+        );
+
+        await loadSyllabus();
+
+    } catch (error) {
+        showMessage("syllabusMessage", error.message);
+
+    } finally {
+        button.disabled = false;
+    }
+});
+
+
+// SYLLABUS TABLE ACTIONS
+$("syllabusTableBody").addEventListener("click", async event => {
+
+    const editButton = event.target.closest("[data-edit-syllabus]");
+    const toggleButton = event.target.closest("[data-toggle-syllabus]");
+    const deleteButton = event.target.closest("[data-delete-syllabus]");
+
+
+    // EDIT SYLLABUS
+    if (editButton) {
+        const syllabus = syllabusCache.find(
+            item => item._id === editButton.dataset.editSyllabus
+        );
+
+        if (!syllabus) return;
+
+        $("syllabusId").value = syllabus._id;
+
+        $("syllabusTitle").value = syllabus.title || "";
+        $("syllabusCourse").value = syllabus.course || "";
+        $("syllabusBoard").value = syllabus.board || "";
+        $("syllabusSession").value = syllabus.academicSession || "";
+        $("syllabusDescription").value = syllabus.description || "";
+
+        $("syllabusPublished").checked = syllabus.isPublished === true;
+
+        // PDF is optional while editing
+        $("syllabusPdf").required = false;
+        $("syllabusPdf").value = "";
+
+        $("syllabusFormHeading").textContent = "Edit Syllabus";
+        $("saveSyllabusBtn").textContent = "Save Changes";
+
+        $("cancelSyllabusEdit").classList.remove("hidden");
+
+        hideMessage("syllabusMessage");
+
+        $("syllabusForm").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        return;
+    }
+
+
+    // PUBLISH / UNPUBLISH
+    if (toggleButton) {
+        const id = toggleButton.dataset.toggleSyllabus;
+
+        const syllabus = syllabusCache.find(item => item._id === id);
+
+        if (!syllabus) return;
+
+        const formData = new FormData();
+
+        formData.append("title", syllabus.title || "");
+        formData.append("course", syllabus.course || "");
+        formData.append("board", syllabus.board || "");
+        formData.append("academicSession", syllabus.academicSession || "");
+        formData.append("description", syllabus.description || "");
+        formData.append(
+            "isPublished",
+            syllabus.isPublished ? "false" : "true"
+        );
+
+        try {
+            const data = await syllabusRequest(
+                `/api/admin/syllabus/${encodeURIComponent(id)}`,
+                {
+                    method: "PUT",
+                    body: formData
+                }
+            );
+
+            await loadSyllabus();
+
+            showMessage(
+                "syllabusMessage",
+                data.message || "Syllabus status updated successfully.",
+                "success"
+            );
+
+        } catch (error) {
+            showMessage("syllabusMessage", error.message);
+        }
+
+        return;
+    }
+
+
+    // DELETE SYLLABUS
+    if (deleteButton) {
+        const id = deleteButton.dataset.deleteSyllabus;
+
+        const syllabus = syllabusCache.find(item => item._id === id);
+
+        if (!id || !confirm(
+            `Delete syllabus "${syllabus?.title || ""}" permanently?`
+        )) {
+            return;
+        }
+
+        try {
+            const data = await syllabusRequest(
+                `/api/admin/syllabus/${encodeURIComponent(id)}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            if ($("syllabusId").value === id) {
+                resetSyllabusForm();
+            }
+
+            await loadSyllabus();
+
+            showMessage(
+                "syllabusMessage",
+                data.message || "Syllabus deleted successfully.",
+                "success"
+            );
+
+        } catch (error) {
+            showMessage("syllabusMessage", error.message);
+        }
+    }
+});
+
+
+// CANCEL EDIT
+$("cancelSyllabusEdit").addEventListener("click", resetSyllabusForm);
+
+
+// REFRESH SYLLABUS
+$("refreshSyllabus").addEventListener("click", loadSyllabus);
+
     checkSession();
-    </script>
+
+
+/* ==========================================
+   PREMIUM FEE RECEIPT GENERATOR
+========================================== */
+
+let receiptSelectedStudent = null;
+let selectedReceiptData = null;
+
+
+/* API REQUEST */
+
+async function receiptApi(url) {
+    const response = await fetch(url, {
+        method: "GET",
+        credentials: "include",
+        headers: {
+            "Accept": "application/json"
+        }
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.message || "Unable to load receipt data."
+        );
+    }
+
+    return result;
+}
+
+
+/* LOAD STUDENTS */
+
+async function loadFeeReceipts() {
+    const select = document.getElementById("receiptStudentSelect");
+
+    if (!select) return;
+
+    select.innerHTML = `<option value="">Loading students...</option>`;
+
+    try {
+        const result = await receiptApi("/api/admin/students");
+
+        const students = result.students || [];
+
+        select.innerHTML = `
+            <option value="">Select Student</option>
+            ${students.map(student => `
+                <option value="${escapeHTML(student._id)}">
+                    ${escapeHTML(student.fullName)}
+                    (${escapeHTML(student.studentId)})
+                </option>
+            `).join("")}
+        `;
+
+        if (!students.length) {
+            select.innerHTML = `
+                <option value="">No students found</option>
+            `;
+        }
+
+    } catch (error) {
+        select.innerHTML = `
+            <option value="">Unable to load students</option>
+        `;
+
+        alert(error.message);
+    }
+}
+
+
+/* LOAD STUDENT PAYMENTS */
+
+async function loadReceiptPayments() {
+    const studentId = document.getElementById(
+        "receiptStudentSelect"
+    ).value;
+
+    const tbody = document.getElementById(
+        "receiptPaymentsBody"
+    );
+
+    if (!studentId) {
+        alert("Please select a student first.");
+        return;
+    }
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="5" class="empty">
+                Loading payment history...
+            </td>
+        </tr>
+    `;
+
+    try {
+        const result = await receiptApi(
+            `/api/admin/students/${encodeURIComponent(studentId)}/fees`
+        );
+
+        const studentResult = await receiptApi(
+            `/api/admin/students/${encodeURIComponent(studentId)}`
+        );
+
+        receiptSelectedStudent = studentResult.student;
+
+        const payments = result.fees?.payments || [];
+
+        if (!payments.length) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="empty">
+                        No payment records found for this student.
+                    </td>
+                </tr>
+            `;
+
+            resetReceiptPreview();
+            return;
+        }
+
+        tbody.innerHTML = payments.slice().reverse().map(payment => `
+            <tr>
+                <td>${escapeHTML(formatDate(payment.paymentDate))}</td>
+
+                <td>
+                    <strong>${formatINR(payment.amount)}</strong>
+                </td>
+
+                <td>${escapeHTML(payment.method || "Cash")}</td>
+
+                <td>${escapeHTML(payment.note || "-")}</td>
+
+                <td>
+                    <button
+                        class="btn btn-outline-primary"
+                        type="button"
+                        data-receipt-payment="${escapeHTML(payment._id)}">
+
+                        <i class="fas fa-file-invoice me-1"></i>
+                        Generate
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+
+        resetReceiptPreview();
+
+    } catch (error) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+
+/* RESET RECEIPT */
+
+function resetReceiptPreview() {
+    selectedReceiptData = null;
+
+    document.getElementById("downloadReceiptPdf").disabled = true;
+
+    document.getElementById("receiptPreview").innerHTML = `
+        <div class="text-center py-5">
+            <i class="fas fa-receipt fa-3x mb-3"
+               style="color:#5145e5"></i>
+
+            <h4>No Receipt Selected</h4>
+
+            <p class="text-muted">
+                Select a payment to generate its receipt.
+            </p>
+        </div>
+    `;
+}
+
+
+/* GENERATE RECEIPT */
+
+async function generatePaymentReceipt(paymentId) {
+    if (!receiptSelectedStudent) {
+        alert("Please select a student.");
+        return;
+    }
+
+    try {
+        const studentId = receiptSelectedStudent._id;
+
+        const result = await receiptApi(
+            `/api/admin/students/${encodeURIComponent(studentId)}/fees/payments/${encodeURIComponent(paymentId)}/receipt`
+        );
+
+        if (!result.success || !result.receipt) {
+            throw new Error("Receipt data is unavailable.");
+        }
+
+        selectedReceiptData = result.receipt;
+
+        renderPremiumReceipt(selectedReceiptData);
+
+        document.getElementById("downloadReceiptPdf").disabled = false;
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+
+/* PREMIUM RECEIPT TEMPLATE */
+
+function receiptAmountInWords(amount) {
+    const ones = [
+        "", "One", "Two", "Three", "Four", "Five", "Six",
+        "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
+        "Thirteen", "Fourteen", "Fifteen", "Sixteen",
+        "Seventeen", "Eighteen", "Nineteen"
+    ];
+
+    const tens = [
+        "", "", "Twenty", "Thirty", "Forty", "Fifty",
+        "Sixty", "Seventy", "Eighty", "Ninety"
+    ];
+
+    function convert(num) {
+        if (num < 20) return ones[num];
+
+        if (num < 100) {
+            return tens[Math.floor(num / 10)] +
+                (num % 10 ? " " + ones[num % 10] : "");
+        }
+
+        if (num < 1000) {
+            return ones[Math.floor(num / 100)] + " Hundred" +
+                (num % 100 ? " " + convert(num % 100) : "");
+        }
+
+        return "";
+    }
+
+    function indianNumberWords(num) {
+        if (num === 0) return "Zero";
+
+        const parts = [];
+
+        const crore = Math.floor(num / 10000000);
+        num %= 10000000;
+
+        const lakh = Math.floor(num / 100000);
+        num %= 100000;
+
+        const thousand = Math.floor(num / 1000);
+        num %= 1000;
+
+        if (crore) parts.push(indianNumberWords(crore) + " Crore");
+        if (lakh) parts.push(convert(lakh) + " Lakh");
+        if (thousand) parts.push(convert(thousand) + " Thousand");
+        if (num) parts.push(convert(num));
+
+        return parts.join(" ");
+    }
+
+    const rupees = Math.floor(Number(amount) || 0);
+    const paise = Math.round(((Number(amount) || 0) - rupees) * 100);
+
+    let result = indianNumberWords(rupees) + " Rupees";
+
+    if (paise > 0) {
+        result += " and " + indianNumberWords(paise) + " Paise";
+    }
+
+    return result + " Only";
+}
+
+
+function renderPremiumReceipt(receipt) {
+    const student = receipt.student || {};
+    const preview = document.getElementById("receiptPreview");
+
+    const amount = Number(receipt.amount || 0);
+    const totalFee = Number(receipt.totalFee || 0);
+    const paidAfter = Number(receipt.paidAfter || 0);
+    const pendingAfter = Number(receipt.pendingAfter || 0);
+
+    const safe = value => escapeHTML(String(value ?? "-"));
+
+    const paymentStatus = pendingAfter <= 0 ? "FULLY PAID" : "PART PAYMENT";
+
+    preview.innerHTML = `
+        <div class="receipt-premium">
+
+            <div class="receipt-premium-accent"></div>
+
+            <div class="receipt-premium-watermark">
+                LET'S TALK
+            </div>
+
+<header class="receipt-premium-header">
+
+    <div class="receipt-premium-brand">
+
+        <div class="receipt-logo-wrap">
+            <img
+                src="/images/logo.svg"
+                class="receipt-logo"
+                alt="Let's Talk English Class Logo"
+                width="75"
+                height="75"
+                crossorigin="anonymous"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+
+            <div class="receipt-logo-fallback" style="display:none;">
+                LTEC
+            </div>
+        </div>
+
+        <div class="receipt-brand-info">
+            <h2>LET'S TALK ENGLISH CLASS</h2>
+            <p>Spoken English & English Classes</p>
+            <span>Bhagalpur, Bihar, India</span>
+        </div>
+
+    </div>
+
+    <div class="receipt-official">
+        <span class="receipt-official-icon">✓</span>
+        <strong>OFFICIAL</strong>
+        <small>FEE RECEIPT</small>
+    </div>
+
+</header>
+
+
+            <section class="receipt-title-area">
+                <div>
+                    <span class="receipt-eyebrow">PAYMENT ACKNOWLEDGEMENT</span>
+                    <h1>Fee Receipt</h1>
+                    <p>Official confirmation of fee payment</p>
+                </div>
+
+                <span class="receipt-status">${paymentStatus}</span>
+            </section>
+
+            <section class="receipt-reference-grid">
+
+                <div class="receipt-reference-card">
+                    <span>RECEIPT NUMBER</span>
+                    <strong>${safe(receipt.receiptNumber)}</strong>
+                </div>
+
+                <div class="receipt-reference-card">
+                    <span>PAYMENT DATE</span>
+                    <strong>${safe(formatDate(receipt.paymentDate))}</strong>
+                </div>
+
+                <div class="receipt-reference-card">
+                    <span>PAYMENT MODE</span>
+                    <strong>${safe(receipt.method)}</strong>
+                </div>
+
+            </section>
+
+            <section class="receipt-section">
+
+                <div class="receipt-section-heading">
+                    <span class="receipt-section-number">01</span>
+                    <div>
+                        <h3>Student Information</h3>
+                        <p>Registered student details</p>
+                    </div>
+                </div>
+
+                <div class="receipt-student-grid">
+
+                    <div class="receipt-info-item">
+                        <span>STUDENT NAME</span>
+                        <strong>${safe(student.name)}</strong>
+                    </div>
+
+                    <div class="receipt-info-item">
+                        <span>STUDENT ID</span>
+                        <strong>${safe(student.studentId)}</strong>
+                    </div>
+
+                    <div class="receipt-info-item">
+                        <span>PHONE NUMBER</span>
+                        <strong>${safe(student.phone || "Not provided")}</strong>
+                    </div>
+
+                    <div class="receipt-info-item">
+                        <span>EMAIL ADDRESS</span>
+                        <strong>${safe(student.email || "Not provided")}</strong>
+                    </div>
+
+                    <div class="receipt-info-item">
+                        <span>COURSE / PROGRAM</span>
+                        <strong>${safe(student.course || "Not specified")}</strong>
+                    </div>
+
+                    <div class="receipt-info-item">
+                        <span>ACADEMIC SESSION</span>
+                        <strong>${safe(student.session || "Not specified")}</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="receipt-section">
+
+                <div class="receipt-section-heading">
+                    <span class="receipt-section-number">02</span>
+                    <div>
+                        <h3>Payment Details</h3>
+                        <p>Transaction information</p>
+                    </div>
+                </div>
+
+                <table class="receipt-premium-table">
+                    <thead>
+                        <tr>
+                            <th>DESCRIPTION</th>
+                            <th>PAYMENT METHOD</th>
+                            <th class="receipt-amount-cell">AMOUNT</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>Course Fee Payment</strong>
+                                <small>Student fee installment</small>
+                            </td>
+                            <td>${safe(receipt.method)}</td>
+                            <td class="receipt-amount-cell">
+                                <strong>${formatINR(amount)}</strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </section>
+
+            <section class="receipt-amount-highlight">
+
+                <div>
+                    <span>AMOUNT RECEIVED</span>
+                    <h2>${formatINR(amount)}</h2>
+                    <p>${safe(receiptAmountInWords(amount))}</p>
+                </div>
+
+                <div class="receipt-paid-icon">
+                    <span>✓</span>
+                    <strong>PAYMENT<br>RECEIVED</strong>
+                </div>
+
+            </section>
+
+            <section class="receipt-section receipt-fee-section">
+
+                <div class="receipt-section-heading">
+                    <span class="receipt-section-number">03</span>
+                    <div>
+                        <h3>Fee Summary</h3>
+                        <p>Updated account balance after this payment</p>
+                    </div>
+                </div>
+
+                <div class="receipt-fee-summary">
+
+                    <div>
+                        <span>TOTAL COURSE FEE</span>
+                        <strong>${formatINR(totalFee)}</strong>
+                    </div>
+
+                    <div>
+                        <span>TOTAL PAID</span>
+                        <strong class="receipt-paid-value">${formatINR(paidAfter)}</strong>
+                    </div>
+
+                    <div>
+                        <span>REMAINING BALANCE</span>
+                        <strong class="receipt-pending-value">${formatINR(pendingAfter)}</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            ${receipt.note ? `
+                <div class="receipt-payment-note">
+                    <strong>Payment Note</strong>
+                    <p>${safe(receipt.note)}</p>
+                </div>
+            ` : ""}
+
+            <footer class="receipt-premium-footer">
+
+                <div class="receipt-footer-message">
+                    <h3>Thank You!</h3>
+                    <p>
+                        Thank you for choosing Let's Talk English Class.
+                        We wish you all the best in your learning journey.
+                    </p>
+                    <span>Learn • Improve • Succeed</span>
+                </div>
+
+                <div class="receipt-signature-area">
+                    <div class="receipt-signature-space"></div>
+                    <strong>Authorized Signature</strong>
+                    <span>Let's Talk English Class</span>
+                </div>
+
+            </footer>
+
+            <div class="receipt-bottom-bar">
+                <span>Computer generated receipt</span>
+                <span>Receipt ID: ${safe(receipt.paymentId)}</span>
+            </div>
+
+        </div>
+    `;
+
+    preview.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
+/* DOWNLOAD PDF */
+
+
+
+
+async function downloadPremiumReceipt() {
+    if (!selectedReceiptData) {
+        alert("Please generate a receipt first.");
+        return;
+    }
+
+    if (typeof html2canvas === "undefined" ||
+        typeof window.jspdf === "undefined") {
+        alert("PDF libraries are not loaded. Please refresh the page.");
+        return;
+    }
+
+    const element = document.querySelector(
+        "#receiptPreview .receipt-premium"
+    );
+
+    if (!element) {
+        alert("Receipt preview not found.");
+        return;
+    }
+
+    const button = document.getElementById("downloadReceiptPdf");
+    const receiptNumber =
+        selectedReceiptData.receiptNumber || "Fee-Receipt";
+
+    const originalButtonHTML = button ? button.innerHTML : "";
+    let pdfWrapper = null;
+
+    if (button) {
+        button.disabled = true;
+        button.innerHTML = `
+            <i class="fas fa-spinner fa-spin me-2"></i>
+            Generating PDF...
+        `;
+    }
+
+    try {
+        if (document.fonts?.ready) {
+            await document.fonts.ready;
+        }
+
+        // Temporary receipt container
+        pdfWrapper = document.createElement("div");
+
+        pdfWrapper.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 760px;
+            height: auto;
+            background: #ffffff;
+            z-index: -1;
+            overflow: visible;
+        `;
+
+        const clonedReceipt = element.cloneNode(true);
+
+// Fix SVG logo for PDF export
+const originalLogo = element.querySelector(".receipt-logo");
+const clonedLogo = clonedReceipt.querySelector(".receipt-logo");
+
+if (
+    originalLogo &&
+    clonedLogo &&
+    originalLogo.complete &&
+    originalLogo.naturalWidth > 0
+) {
+    try {
+        const logoCanvas = document.createElement("canvas");
+
+        logoCanvas.width = originalLogo.naturalWidth;
+        logoCanvas.height = originalLogo.naturalHeight;
+
+        const ctx = logoCanvas.getContext("2d");
+        ctx.drawImage(
+            originalLogo,
+            0,
+            0,
+            logoCanvas.width,
+            logoCanvas.height
+        );
+
+        // Replace SVG with embedded PNG
+        clonedLogo.removeAttribute("crossorigin");
+        clonedLogo.src = logoCanvas.toDataURL("image/png");
+
+        console.log("Logo converted successfully for PDF.");
+    } catch (error) {
+        console.error("Logo conversion failed:", error);
+    }
+}
+
+
+        clonedReceipt.style.setProperty("display", "block", "important");
+        clonedReceipt.style.setProperty("position", "relative", "important");
+        clonedReceipt.style.setProperty("width", "700px", "important");
+        clonedReceipt.style.setProperty("max-width", "700px", "important");
+        clonedReceipt.style.setProperty("min-height", "0", "important");
+        clonedReceipt.style.setProperty("height", "auto", "important");
+        clonedReceipt.style.setProperty("max-height", "none", "important");
+        clonedReceipt.style.setProperty("overflow", "visible", "important");
+        clonedReceipt.style.setProperty("margin", "0 auto", "important");
+        clonedReceipt.style.setProperty("box-sizing", "border-box", "important");
+        clonedReceipt.style.setProperty("transform", "none", "important");
+        clonedReceipt.style.setProperty("animation", "none", "important");
+
+        clonedReceipt.querySelectorAll("*").forEach(child => {
+            child.style.setProperty("animation", "none", "important");
+            child.style.setProperty("transition", "none", "important");
+        });
+
+        pdfWrapper.appendChild(clonedReceipt);
+        document.body.appendChild(pdfWrapper);
+
+        // Wait for images
+        await Promise.all(
+            Array.from(clonedReceipt.querySelectorAll("img")).map(async img => {
+                try {
+                    if (!img.complete || img.naturalWidth === 0) {
+                        await img.decode();
+                    }
+                } catch (error) {
+                    console.warn("Image loading issue:", img.src);
+                }
+            })
+        );
+
+        await new Promise(resolve => {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(resolve);
+            });
+        });
+
+        // Capture complete receipt
+        const canvas = await html2canvas(clonedReceipt, {
+            scale: 2,
+            useCORS: true,
+            allowTaint: false,
+            backgroundColor: "#ffffff",
+            scrollX: 0,
+            scrollY: 0,
+            logging: false,
+            width: clonedReceipt.scrollWidth,
+            height: clonedReceipt.scrollHeight,
+            windowWidth: 1000,
+            windowHeight: Math.max(
+                1200,
+                clonedReceipt.scrollHeight + 100
+            )
+        });
+
+        if (!canvas.width || !canvas.height) {
+            throw new Error("Unable to capture receipt.");
+        }
+
+        // Create exactly one A4 PDF page
+        const { jsPDF } = window.jspdf;
+
+        const pdf = new jsPDF({
+            orientation: "portrait",
+            unit: "mm",
+            format: "a4",
+            compress: true
+        });
+
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+
+        const margin = 8;
+
+        const availableWidth = pageWidth - margin * 2;
+        const availableHeight = pageHeight - margin * 2;
+
+        const imageWidth = canvas.width;
+        const imageHeight = canvas.height;
+
+        // Fit entire receipt inside one page
+        const scale = Math.min(
+            availableWidth / imageWidth,
+            availableHeight / imageHeight
+        );
+
+        const finalWidth = imageWidth * scale;
+        const finalHeight = imageHeight * scale;
+
+        const x = (pageWidth - finalWidth) / 2;
+        const y = (pageHeight - finalHeight) / 2;
+
+        const imageData = canvas.toDataURL("image/jpeg", 0.98);
+
+        pdf.addImage(
+            imageData,
+            "JPEG",
+            x,
+            y,
+            finalWidth,
+            finalHeight,
+            undefined,
+            "FAST"
+        );
+
+        pdf.save(`${receiptNumber}.pdf`);
+
+        console.log("PDF generated:", {
+            pages: pdf.internal.getNumberOfPages(),
+            canvasWidth: canvas.width,
+            canvasHeight: canvas.height,
+            finalWidth,
+            finalHeight
+        });
+
+    } catch (error) {
+        console.error("Receipt PDF error:", error);
+        alert("Unable to generate PDF: " + error.message);
+
+    } finally {
+        if (pdfWrapper?.parentNode) {
+            pdfWrapper.parentNode.removeChild(pdfWrapper);
+        }
+
+        if (button) {
+            button.disabled = false;
+            button.innerHTML = originalButtonHTML;
+        }
+    }
+}
+
+
+
+
+
+/* EVENT LISTENERS */
+
+document.getElementById("loadReceiptPayments")
+    ?.addEventListener("click", loadReceiptPayments);
+
+
+document.getElementById("receiptPaymentsBody")
+    ?.addEventListener("click", function(event) {
+
+        const button = event.target.closest(
+            "[data-receipt-payment]"
+        );
+
+        if (!button) return;
+
+        generatePaymentReceipt(
+            button.dataset.receiptPayment
+        );
+    });
+
+
+document.getElementById("downloadReceiptPdf")
+    ?.addEventListener("click", downloadPremiumReceipt);
+
+  </script>
+
 </body>
 </html>

@@ -266,6 +266,95 @@ td:first-child{font-weight:700;color:#2b4265}
           </div>
         </div>
       </section>
+     
+<section id="notificationsSection" hidden>
+  <div class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Website Notifications</h2>
+        <p>Create announcements that appear as floating popups on your website.</p>
+      </div>
+      <span class="tag">WEBSITE</span>
+    </div>
+
+    <form id="notificationForm">
+      <input type="hidden" id="notificationId">
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="notificationTitle">Notification title</label>
+          <input id="notificationTitle" maxlength="100"
+                 placeholder="e.g. Admissions Open" required>
+        </div>
+
+        <div class="field">
+          <label for="notificationLinkText">Button text (optional)</label>
+          <input id="notificationLinkText" maxlength="40"
+                 placeholder="e.g. Apply Now">
+        </div>
+
+        <div class="field" style="grid-column:1/-1">
+          <label for="notificationMessage">Message</label>
+          <textarea id="notificationMessage" maxlength="1000"
+                    rows="4" required
+                    placeholder="Write your announcement..."></textarea>
+        </div>
+
+        <div class="field" style="grid-column:1/-1">
+          <label for="notificationLinkUrl">Button URL (optional)</label>
+          <input id="notificationLinkUrl" type="url" maxlength="500"
+                 placeholder="https://example.com">
+        </div>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:9px;margin-top:17px;font-size:12px;font-weight:700">
+        <input type="checkbox" id="notificationActive">
+        Publish immediately (show on website)
+      </label>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" id="saveNotificationBtn" type="submit">
+          Create Notification
+        </button>
+        <button class="btn btn-light" id="cancelNotificationEdit"
+                type="button" hidden>
+          Cancel Edit
+        </button>
+      </div>
+    </form>
+
+    <p id="notificationMessageStatus" class="message" role="status"></p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2>All Notifications</h2>
+        <p>Manage, publish, deactivate or delete announcements.</p>
+      </div>
+      <button class="btn btn-light" id="refreshNotifications" type="button">
+        ↻ Refresh
+      </button>
+    </div>
+
+    <p id="notificationListMessage" class="message" role="status"></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="notificationsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
       <div class="footer">© <span id="year"></span> Let's Talk English Class · Admin Workspace</div>
     </main>
@@ -549,6 +638,230 @@ async function logout() {
 }
 logoutBtn.addEventListener("click",logout);
 $("sidebarLogout").addEventListener("click",logout);
+
+// -------------------- WEBSITE NOTIFICATIONS --------------------
+
+let notifications = [];
+
+const notificationForm = $("notificationForm");
+const notificationsBody = $("notificationsBody");
+const notificationStatus = $("notificationMessageStatus");
+const notificationListMessage = $("notificationListMessage");
+
+function notificationFormData() {
+  return {
+    title: $("notificationTitle").value.trim(),
+    message: $("notificationMessage").value.trim(),
+    linkText: $("notificationLinkText").value.trim(),
+    linkUrl: $("notificationLinkUrl").value.trim(),
+    isActive: $("notificationActive").checked
+  };
+}
+
+function resetNotificationForm() {
+  notificationForm.reset();
+  $("notificationId").value = "";
+  $("saveNotificationBtn").textContent = "Create Notification";
+  $("cancelNotificationEdit").hidden = true;
+}
+
+function notificationCell(value, className = "") {
+  const td = document.createElement("td");
+  td.textContent = value || "—";
+
+  if (className) td.className = className;
+
+  return td;
+}
+
+function actionButton(label, className, callback) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn " + className;
+  button.textContent = label;
+  button.addEventListener("click", callback);
+  return button;
+}
+
+function renderNotifications() {
+  notificationsBody.replaceChildren();
+
+  if (!notifications.length) {
+    notificationListMessage.textContent = "No notifications created yet.";
+    return;
+  }
+
+  notificationListMessage.textContent =
+    "Total notifications: " + notifications.length;
+
+  notifications.forEach(item => {
+    const row = document.createElement("tr");
+
+    const titleCell = notificationCell(item.title);
+    const messageCell = notificationCell(item.message, "notification-message-cell");
+
+    const statusCell = document.createElement("td");
+    const badge = document.createElement("span");
+
+    badge.className = "status" + (item.isActive ? "" : " pending");
+    badge.textContent = item.isActive ? "Published" : "Inactive";
+    statusCell.appendChild(badge);
+
+    const created = item.createdAt
+      ? new Date(item.createdAt).toLocaleDateString()
+      : "—";
+
+    const dateCell = notificationCell(created);
+
+    const actionsCell = document.createElement("td");
+    const actions = document.createElement("div");
+    actions.className = "notification-actions";
+
+    actions.append(
+      actionButton("Edit", "btn-light", () => editNotification(item)),
+      actionButton(
+        item.isActive ? "Deactivate" : "Publish",
+        item.isActive ? "btn-danger" : "btn-primary",
+        () => toggleNotification(item)
+      ),
+      actionButton("Delete", "btn-danger", () => deleteNotification(item))
+    );
+
+    actionsCell.appendChild(actions);
+
+    row.append(
+      titleCell,
+      messageCell,
+      statusCell,
+      dateCell,
+      actionsCell
+    );
+
+    notificationsBody.appendChild(row);
+  });
+}
+
+async function loadNotifications() {
+  notificationListMessage.textContent = "Loading notifications...";
+  notificationListMessage.className = "message";
+
+  try {
+    const data = await request(API + "/notifications");
+
+    notifications = Array.isArray(data.notifications)
+      ? data.notifications
+      : [];
+
+    renderNotifications();
+  } catch (error) {
+    notificationListMessage.textContent = error.message;
+    notificationListMessage.className = "message error";
+
+    if (error.message.toLowerCase().includes("login")) {
+      showLogin();
+    }
+  }
+}
+
+function editNotification(item) {
+  $("notificationId").value = item._id;
+  $("notificationTitle").value = item.title || "";
+  $("notificationMessage").value = item.message || "";
+  $("notificationLinkText").value = item.linkText || "";
+  $("notificationLinkUrl").value = item.linkUrl || "";
+  $("notificationActive").checked = item.isActive === true;
+
+  $("saveNotificationBtn").textContent = "Update Notification";
+  $("cancelNotificationEdit").hidden = false;
+
+  notificationStatus.textContent = "Editing: " + item.title;
+  notificationStatus.className = "message";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+notificationForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const id = $("notificationId").value;
+  const button = $("saveNotificationBtn");
+
+  button.disabled = true;
+  button.textContent = id ? "Updating..." : "Creating...";
+
+  notificationStatus.textContent = "";
+  notificationStatus.className = "message";
+
+  try {
+    const data = await request(
+      API + "/notifications" + (id ? "/" + encodeURIComponent(id) : ""),
+      {
+        method: id ? "PUT" : "POST",
+        body: JSON.stringify(notificationFormData())
+      }
+    );
+
+    notificationStatus.textContent = data.message;
+    notificationStatus.className = "message success";
+
+    resetNotificationForm();
+    await loadNotifications();
+  } catch (error) {
+    notificationStatus.textContent = error.message;
+    notificationStatus.className = "message error";
+  } finally {
+  button.disabled = false;
+  button.textContent = id
+    ? "Update Notification"
+    : "Create Notification";
+}
+});
+
+async function toggleNotification(item) {
+  try {
+    await request(API + "/notifications/" + encodeURIComponent(item._id), {
+      method: "PUT",
+      body: JSON.stringify({
+        title: item.title,
+        message: item.message,
+        linkText: item.linkText || "",
+        linkUrl: item.linkUrl || "",
+        isActive: !item.isActive
+      })
+    });
+
+    await loadNotifications();
+  } catch (error) {
+    notificationListMessage.textContent = error.message;
+    notificationListMessage.className = "message error";
+  }
+}
+
+async function deleteNotification(item) {
+  if (!confirm("Delete this notification permanently?")) return;
+
+  try {
+    const data = await request(
+      API + "/notifications/" + encodeURIComponent(item._id),
+      { method: "DELETE" }
+    );
+
+    notificationListMessage.textContent = data.message;
+    notificationListMessage.className = "message success";
+
+    if ($("notificationId").value === item._id) {
+      resetNotificationForm();
+    }
+
+    await loadNotifications();
+  } catch (error) {
+    notificationListMessage.textContent = error.message;
+    notificationListMessage.className = "message error";
+  }
+}
+
+$("cancelNotificationEdit").addEventListener("click", resetNotificationForm);
+
 
 checkAdmin();
 </script>

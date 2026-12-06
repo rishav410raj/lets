@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const express = require("express");
@@ -13,21 +14,32 @@ const Admin = require("./models/Admin");
 const Student = require("./models/Student");
 const Course = require("./models/Course");
 const Admission = require("./models/Admission");
+const Notification = require("./models/Notification");
+const Syllabus = require("./models/Syllabus");
+
+const notificationRoutes = require("./routes/notificationRoutes");
+
 
 const {
   adminRouter: adminStudyMaterialRouter,
   studentRouter: studentStudyMaterialRouter
 } = require("./routes/studyMaterialRoutes");
+
 const studentRoutes = require("./routes/studentRoutes");
 
 const {
   upload,
   uploadToCloudinary,
   deleteFromCloudinary,
+  pdfUpload,
+  uploadPDFToCloudinary,
+  deletePDFFromCloudinary
 } = require("./utils/imageUpload");
 
 const app = express();
+
 app.set("trust proxy", 1);
+
 const PORT = process.env.PORT || 5000;
 
 if (!process.env.MONGODB_URI) {
@@ -45,6 +57,8 @@ if (
 ) {
   throw new Error("Cloudinary credentials are missing from .env");
 }
+
+// -------------------- CORS --------------------
 
 const allowedOrigins = [
   process.env.FRONTEND_ORIGIN,
@@ -67,8 +81,11 @@ app.use(
   })
 );
 
+// -------------------- MIDDLEWARE --------------------
+
 app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: true }));
+app.use("/api/notifications", notificationRoutes);
 
 app.use(
   session({
@@ -89,11 +106,7 @@ app.use(
     },
   })
 );
-app.use("/api/student", studentRoutes);
 
-// Study material routes
-app.use("/api/study-materials", adminStudyMaterialRouter);
-app.use("/api/student/study-materials", studentStudyMaterialRouter);
 // -------------------- HELPERS --------------------
 
 function requireAdmin(req, res, next) {
@@ -154,6 +167,8 @@ function publicAdmin(admin) {
   };
 }
 
+// -------------------- ADMIN AUTH MIDDLEWARE --------------------
+
 async function verifyAdmin(req, res, next) {
   try {
     if (!req.session.adminId) {
@@ -181,6 +196,8 @@ async function verifyAdmin(req, res, next) {
     next(error);
   }
 }
+
+// -------------------- VALIDATION HELPERS --------------------
 
 function validateCourse(body) {
   const title = String(body.title || "").trim();
@@ -216,10 +233,21 @@ function courseFields(body) {
   };
 }
 
-// -------------------- BASIC ROUTES --------------------
-// -------------------- FRONTEND STATIC FILES --------------------
+// -------------------- STUDENT & STUDY MATERIAL ROUTES --------------------
 
-// -------------------- FRONTEND STATIC FILES --------------------
+app.use("/api/student", studentRoutes);
+
+app.use("/api/study-materials", adminStudyMaterialRouter);
+app.use("/api/student/study-materials", studentStudyMaterialRouter);
+
+// -------------------- NOTIFICATION ADMIN ROUTES --------------------
+// IMPORTANT: Keep this outside verifyAdmin().
+
+app.use(
+  "/api/admin/notifications",
+  verifyAdmin,
+  notificationRoutes
+);
 
 // -------------------- FRONTEND STATIC FILES --------------------
 
@@ -231,8 +259,23 @@ if (!fs.existsSync(path.join(frontendPath, "index.html"))) {
   console.log("Frontend directory found:", frontendPath);
 }
 
+// Admin dashboard route
+app.get("/admin", (req, res) => {
+  res.sendFile(path.join(frontendPath, "admin.html"), (error) => {
+    if (error) {
+      console.error("Admin dashboard serving error:", error.message);
+
+      if (!res.headersSent) {
+        res.status(404).send("Admin dashboard not found.");
+      }
+    }
+  });
+});
+
+// Serve frontend assets and HTML files
 app.use(express.static(frontendPath));
 
+// Homepage route
 app.get("/", (req, res) => {
   res.sendFile(path.join(frontendPath, "index.html"), (error) => {
     if (error) {
@@ -314,7 +357,9 @@ app.post("/api/admin/signup", async (req, res, next) => {
     });
 
     await regenerateSession(req);
+
     req.session.adminId = String(admin._id);
+
     await saveSession(req);
 
     res.status(201).json({
@@ -351,7 +396,9 @@ app.post("/api/admin/login", async (req, res, next) => {
     }
 
     await regenerateSession(req);
+
     req.session.adminId = String(admin._id);
+
     await saveSession(req);
 
     res.json({
@@ -494,6 +541,7 @@ app.post("/api/admin/students", verifyAdmin, async (req, res, next) => {
     });
 
     const result = student.toObject();
+
     delete result.passwordHash;
     delete result.profileImagePublicId;
 
@@ -599,7 +647,10 @@ app.put("/api/admin/students/:id", verifyAdmin, async (req, res, next) => {
       }
     }
 
-    if (updates.gender && !["Male", "Female", "Other"].includes(updates.gender)) {
+    if (
+      updates.gender &&
+      !["Male", "Female", "Other"].includes(updates.gender)
+    ) {
       return res.status(400).json({
         success: false,
         message: "Gender must be Male, Female or Other.",
@@ -718,6 +769,80 @@ app.get(
   }
 );
 
+app.get(
+  "/api/admin/students/:id/fees/payments/:paymentId/receipt",
+  verifyAdmin,
+  async (req, res, next) => {
+    try {
+      const student = await Student.findById(req.params.id).select(
+        "-passwordHash -profileImagePublicId"
+      );
+
+      if (!student) {
+        return res.status(404).json({
+          success: false,
+          message: "Student not found.",
+        });
+      }
+
+      const payments = student.feeStructure?.payments || [];
+
+      const paymentIndex = payments.findIndex(
+        (payment) => String(payment._id) === req.params.paymentId
+      );
+
+      if (paymentIndex === -1) {
+        return res.status(404).json({
+          success: false,
+          message: "Payment record not found.",
+        });
+      }
+
+      const payment = payments[paymentIndex];
+
+      const paidBefore = payments
+        .slice(0, paymentIndex)
+        .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+      const paidAfter = paidBefore + Number(payment.amount || 0);
+      const totalFee = Number(student.feeStructure?.totalFee || 0);
+
+      const receiptNumber = `LTEC-${new Date(
+        payment.paymentDate
+      ).getFullYear()}-${String(payment._id).slice(-8).toUpperCase()}`;
+
+      res.set("Cache-Control", "no-store");
+
+      res.json({
+        success: true,
+        receipt: {
+          receiptNumber,
+          paymentId: String(payment._id),
+          paymentDate: payment.paymentDate,
+          amount: payment.amount,
+          method: payment.method,
+          note: payment.note || "",
+          student: {
+            name: student.fullName,
+            studentId: student.studentId,
+            phone: student.phone || "",
+            email: student.email,
+            course: student.course || "",
+            session: student.session || "",
+            address: student.address || "",
+          },
+          totalFee,
+          paidBefore,
+          paidAfter,
+          pendingAfter: Math.max(0, totalFee - paidAfter),
+        },
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
 app.put(
   "/api/admin/students/:id/fees",
   verifyAdmin,
@@ -752,7 +877,7 @@ app.put(
       }
 
       student.feeStructure = {
-        ...feeStructure.toObject?.() || feeStructure,
+        ...(feeStructure.toObject?.() || feeStructure),
         totalFee,
         paidAmount,
         payments: feeStructure.payments || [],
@@ -771,6 +896,7 @@ app.put(
   }
 );
 
+
 app.post(
   "/api/admin/students/:id/fees/payments",
   verifyAdmin,
@@ -779,7 +905,18 @@ app.post(
       const amount = Number(req.body.amount);
       const method = String(req.body.method || "").trim();
       const note = String(req.body.note || "").trim();
-      const date = req.body.date ? new Date(req.body.date) : new Date();
+
+      const date = req.body.paymentDate || req.body.date
+        ? new Date(req.body.paymentDate || req.body.date)
+        : new Date();
+
+      const allowedMethods = [
+        "Cash",
+        "UPI",
+        "Bank Transfer",
+        "Card",
+        "Other",
+      ];
 
       if (!Number.isFinite(amount) || amount <= 0) {
         return res.status(400).json({
@@ -788,10 +925,11 @@ app.post(
         });
       }
 
-      if (!method || method.length > 50 || note.length > 300) {
+      if (!allowedMethods.includes(method) || note.length > 200) {
         return res.status(400).json({
           success: false,
-          message: "Please provide a valid payment method and note.",
+          message:
+            "Invalid payment method or note. Note must be 200 characters or less.",
         });
       }
 
@@ -824,10 +962,18 @@ app.post(
       }
 
       feeStructure.payments = feeStructure.payments || [];
-      feeStructure.payments.push({ amount, method, note, date });
+
+      feeStructure.payments.push({
+        amount,
+        method,
+        note,
+        paymentDate: date,
+      });
+
       feeStructure.paidAmount = paidAmount + amount;
 
       student.feeStructure = feeStructure;
+
       await student.save();
 
       res.status(201).json({
@@ -870,7 +1016,295 @@ app.post("/api/admissions", async (req, res, next) => {
   }
 });
 
+// -------------------- PUBLIC NOTIFICATIONS --------------------
+
+app.get("/api/notifications", async (req, res, next) => {
+  try {
+    const notifications = await Notification.find({
+      isActive: true,
+    })
+      .select("title message linkText linkUrl createdAt")
+      .sort({ createdAt: -1 });
+
+    res.set("Cache-Control", "no-store");
+
+    res.json({
+      success: true,
+      notifications,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 // -------------------- COURSES --------------------
+
+// -------------------- SYLLABUS ROUTES --------------------
+
+function parsePublished(value) {
+  return value === true || value === "true";
+}
+
+function syllabusFields(body) {
+  return {
+    title: String(body.title || "").trim(),
+    course: String(body.course || "").trim(),
+    board: String(body.board || "").trim(),
+    academicSession: String(body.academicSession || "").trim(),
+    description: String(body.description || "").trim(),
+    isPublished: parsePublished(body.isPublished)
+  };
+}
+
+function validateSyllabus(fields) {
+  if (!fields.title || !fields.course) {
+    return "Syllabus title and course are required.";
+  }
+
+  if (
+    fields.title.length > 150 ||
+    fields.course.length > 100 ||
+    fields.board.length > 100 ||
+    fields.academicSession.length > 50 ||
+    fields.description.length > 1000
+  ) {
+    return "One or more syllabus fields exceed the allowed length.";
+  }
+
+  return null;
+}
+
+// PUBLIC: Get only published syllabuses
+app.get("/api/syllabus", async (req, res, next) => {
+  try {
+    const syllabuses = await Syllabus.find({
+      isPublished: true
+    })
+      .select("-pdfPublicId")
+      .sort({ createdAt: -1 });
+
+    res.set("Cache-Control", "no-store");
+
+    res.json({
+      success: true,
+      syllabuses
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// ADMIN: Get all syllabuses
+app.get(
+  "/api/admin/syllabus",
+  verifyAdmin,
+  async (req, res, next) => {
+    try {
+      const syllabuses = await Syllabus.find()
+        .sort({ createdAt: -1 });
+
+      res.json({
+        success: true,
+        syllabuses
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+// ADMIN: Create syllabus
+app.post(
+  "/api/admin/syllabus",
+  verifyAdmin,
+  pdfUpload.single("pdf"),
+  async (req, res, next) => {
+    let uploadedPublicId = "";
+
+    try {
+      if (!req.file) {
+        return res.status(400).json({
+          success: false,
+          message: "Please select a PDF file."
+        });
+      }
+
+      const fields = syllabusFields(req.body);
+      const validationError = validateSyllabus(fields);
+
+      if (validationError) {
+        return res.status(400).json({
+          success: false,
+          message: validationError
+        });
+      }
+
+      const originalName = req.file.originalname
+        .replace(/\.pdf$/i, "")
+        .replace(/[^a-zA-Z0-9_-]/g, "-")
+        .replace(/-+/g, "-")
+        .slice(0, 80) || "syllabus";
+
+      const publicId = `${Date.now()}-${originalName}.pdf`;
+
+      const uploaded = await uploadPDFToCloudinary(
+        req.file.buffer,
+        "letstalk-english/syllabus",
+        req.file.originalname,
+        publicId
+      );
+
+      uploadedPublicId = uploaded.public_id;
+
+      const syllabus = await Syllabus.create({
+        ...fields,
+        pdfUrl: uploaded.secure_url,
+        pdfPublicId: uploaded.public_id
+      });
+
+      res.status(201).json({
+        success: true,
+        message: "Syllabus uploaded successfully.",
+        syllabus
+      });
+    } catch (error) {
+      if (uploadedPublicId) {
+        deletePDFFromCloudinary(uploadedPublicId).catch(
+          cleanupError => console.error(
+            "Syllabus PDF cleanup failed:",
+            cleanupError.message
+          )
+        );
+      }
+
+      next(error);
+    }
+  }
+);
+
+// ADMIN: Update syllabus details or replace PDF
+app.put(
+  "/api/admin/syllabus/:id",
+  verifyAdmin,
+  pdfUpload.single("pdf"),
+  async (req, res, next) => {
+    let newPublicId = "";
+
+    try {
+      const syllabus = await Syllabus.findById(req.params.id);
+
+      if (!syllabus) {
+        return res.status(404).json({
+          success: false,
+          message: "Syllabus not found."
+        });
+      }
+
+      const fields = syllabusFields({
+        title: req.body.title ?? syllabus.title,
+        course: req.body.course ?? syllabus.course,
+        board: req.body.board ?? syllabus.board,
+        academicSession:
+          req.body.academicSession ?? syllabus.academicSession,
+        description: req.body.description ?? syllabus.description,
+        isPublished:
+          req.body.isPublished ?? syllabus.isPublished
+      });
+
+      const validationError = validateSyllabus(fields);
+
+      if (validationError) {
+        return res.status(400).json({
+          success: false,
+          message: validationError
+        });
+      }
+
+      let oldPublicId = "";
+
+      if (req.file) {
+        const originalName = req.file.originalname
+          .replace(/\.pdf$/i, "")
+          .replace(/[^a-zA-Z0-9_-]/g, "-")
+          .replace(/-+/g, "-")
+          .slice(0, 80) || "syllabus";
+
+        const publicId = `${Date.now()}-${originalName}.pdf`;
+
+        const uploaded = await uploadPDFToCloudinary(
+          req.file.buffer,
+          "letstalk-english/syllabus",
+          req.file.originalname,
+          publicId
+        );
+
+        newPublicId = uploaded.public_id;
+        oldPublicId = syllabus.pdfPublicId;
+
+        syllabus.pdfUrl = uploaded.secure_url;
+        syllabus.pdfPublicId = uploaded.public_id;
+      }
+
+      Object.assign(syllabus, fields);
+
+      await syllabus.save();
+
+      if (oldPublicId) {
+        deletePDFFromCloudinary(oldPublicId).catch(error => {
+          console.error("Old syllabus PDF deletion failed:", error.message);
+        });
+      }
+
+      res.json({
+        success: true,
+        message: "Syllabus updated successfully.",
+        syllabus
+      });
+    } catch (error) {
+      if (newPublicId) {
+        deletePDFFromCloudinary(newPublicId).catch(cleanupError => {
+          console.error(
+            "New syllabus PDF cleanup failed:",
+            cleanupError.message
+          );
+        });
+      }
+
+      next(error);
+    }
+  }
+);
+
+// ADMIN: Delete syllabus
+app.delete(
+  "/api/admin/syllabus/:id",
+  verifyAdmin,
+  async (req, res, next) => {
+    try {
+      const syllabus = await Syllabus.findByIdAndDelete(req.params.id);
+
+      if (!syllabus) {
+        return res.status(404).json({
+          success: false,
+          message: "Syllabus not found."
+        });
+      }
+
+      if (syllabus.pdfPublicId) {
+        deletePDFFromCloudinary(syllabus.pdfPublicId).catch(error => {
+          console.error("Syllabus PDF deletion failed:", error.message);
+        });
+      }
+
+      res.json({
+        success: true,
+        message: "Syllabus deleted successfully."
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
 
 app.get("/api/courses", async (req, res, next) => {
   try {
@@ -995,6 +1429,7 @@ app.post(
       }
 
       admin.passwordHash = await bcrypt.hash(newPassword, 12);
+
       await admin.save();
 
       res.json({
@@ -1036,7 +1471,9 @@ app.delete("/api/admin/delete-account", verifyAdmin, async (req, res, next) => {
     }
 
     await Admin.findByIdAndDelete(admin._id);
+
     await destroySession(req);
+
     clearAdminCookie(res);
 
     res.json({
@@ -1053,6 +1490,7 @@ app.delete("/api/admin/delete-account", verifyAdmin, async (req, res, next) => {
 app.post("/api/admin/logout", async (req, res, next) => {
   try {
     await destroySession(req);
+
     clearAdminCookie(res);
 
     res.json({
@@ -1072,14 +1510,22 @@ app.use((error, req, res, next) => {
   if (res.headersSent) {
     return next(error);
   }
-
   if (error.code === "LIMIT_FILE_SIZE") {
+    const isSyllabusUpload = req.path.includes("/syllabus");
+  
     return res.status(400).json({
       success: false,
-      message: "Image size must be 5 MB or less.",
+      message: isSyllabusUpload
+        ? "PDF size must be 10 MB or less."
+        : "Image size must be 5 MB or less."
     });
   }
-
+  if (error.message?.includes("Only PDF files are allowed")) {
+    return res.status(400).json({
+      success: false,
+      message: error.message
+    });
+  }
   if (error.message?.includes("Only JPG, PNG and WEBP")) {
     return res.status(400).json({
       success: false,
@@ -1119,6 +1565,7 @@ app.use((error, req, res, next) => {
 async function startServer() {
   try {
     await mongoose.connect(process.env.MONGODB_URI);
+
     await Admin.init();
 
     console.log("MongoDB connected successfully.");

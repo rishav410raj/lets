@@ -1,0 +1,466 @@
+<a href="syllabus.html"></a>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Study Material & Syllabus | Let's Talk English Class</title>
+
+  <meta name="description" content="Access published syllabus and study material from Let's Talk English Class, Bhagalpur.">
+
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f7fb;
+      color: #172b4d;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .header {
+      background: #0b2344;
+      padding: 14px 6%;
+      color: white;
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 19px;
+    }
+
+    .brand small {
+      color: #c5d5ed;
+    }
+
+    .nav-link {
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0b2344, #174d80);
+      color: white;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .hero span {
+      color: #f5c76b;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 48px);
+      margin: 12px 0;
+    }
+
+    .hero p {
+      color: #d7e6f8;
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 45px 20px 70px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .search-box {
+      max-width: 520px;
+      margin: 0 auto 30px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #dce3ed;
+      border-radius: 10px;
+      outline: none;
+      font: inherit;
+      background: white;
+    }
+
+    .search-box input:focus {
+      border-color: #174d80;
+    }
+
+    .syllabus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .syllabus-card {
+      background: white;
+      padding: 24px;
+      border-radius: 15px;
+      border: 1px solid #e6ebf2;
+      box-shadow: 0 8px 25px rgba(15, 35, 65, .06);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pdf-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #fff0ed;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+    }
+
+    .syllabus-card h3 {
+      font-size: 18px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .details {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .description {
+      color: #526176;
+      font-size: 13px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-view {
+      background: #0b2344;
+      color: white;
+    }
+
+    .btn-download {
+      background: #f1bd55;
+      color: #172b4d;
+    }
+
+    .status {
+      text-align: center;
+      padding: 35px 15px;
+      color: #64748b;
+      background: white;
+      border-radius: 12px;
+      grid-column: 1 / -1;
+    }
+
+    .footer {
+      background: #0b2344;
+      color: #d7e8ff;
+      text-align: center;
+      padding: 22px 15px;
+      font-size: 12px;
+    }
+
+    @media(max-width: 600px) {
+      .header {
+        padding: 12px 18px;
+      }
+
+      .hero {
+        padding: 48px 18px;
+      }
+
+      .container {
+        padding: 35px 16px 50px;
+      }
+
+      .section-heading h2 {
+        font-size: 24px;
+      }
+
+      .card-actions .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <img src="images/logo.svg" alt="Let's Talk English Class">
+      <span>
+        <strong>Let's Talk</strong>
+        <small>English Institute</small>
+      </span>
+    </a>
+
+    <a href="index.html" class="nav-link">← Back to Home</a>
+  </div>
+</header>
+
+<section class="hero">
+  <span>LEARN • PRACTICE • SUCCEED</span>
+  <h1>Study Material & Syllabus</h1>
+  <p>
+    Find your course syllabus and learning resources.
+    View or download the PDFs published by our institute.
+  </p>
+</section>
+
+<main class="container">
+
+  <div class="section-heading">
+    <h2>Available Syllabus</h2>
+    <p>Explore the latest published syllabus and study resources.</p>
+  </div>
+
+  <div class="search-box">
+    <input
+      type="search"
+      id="syllabusSearch"
+      placeholder="Search by title, course, board or session..."
+      aria-label="Search syllabus"
+    >
+  </div>
+
+  <div class="syllabus-grid" id="syllabusGrid">
+    <div class="status">Loading syllabus...</div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  © <span id="year"></span> Let's Talk English Class. All rights reserved.
+</footer>
+
+<script>
+ const API_URL = "/api/syllabus";
+
+  const syllabusGrid = document.getElementById("syllabusGrid");
+  const searchInput = document.getElementById("syllabusSearch");
+
+  let syllabusList = [];
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  async function loadSyllabus() {
+    syllabusGrid.innerHTML =
+      '<div class="status">Loading syllabus...</div>';
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "GET",
+        headers: {
+          "Accept": "application/json"
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error("Unable to load syllabus.");
+      }
+
+      const data = await response.json();
+
+      syllabusList = Array.isArray(data)
+        ? data
+        : data.syllabuses || data.syllabus || data.data || [];
+
+      if (!Array.isArray(syllabusList)) {
+        throw new Error("Invalid syllabus response.");
+      }
+
+      renderSyllabus();
+
+    } catch (error) {
+      console.error("Syllabus loading error:", error);
+
+      syllabusGrid.innerHTML = `
+        <div class="status">
+          Unable to load syllabus right now.
+          Please try again later.
+          <br><br>
+          <button class="btn btn-view" onclick="loadSyllabus()">
+            Try Again
+          </button>
+        </div>
+      `;
+    }
+  }
+
+  function renderSyllabus() {
+    const query = searchInput.value.trim().toLowerCase();
+
+    const filtered = syllabusList.filter(item => {
+      const searchable = [
+        item.title,
+        item.course,
+        item.board,
+        item.academicSession,
+        item.description
+      ].join(" ").toLowerCase();
+
+      return searchable.includes(query);
+    });
+
+    if (filtered.length === 0) {
+      syllabusGrid.innerHTML = `
+        <div class="status">
+          ${syllabusList.length === 0
+            ? "No syllabus has been published yet."
+            : "No matching syllabus found."}
+        </div>
+      `;
+      return;
+    }
+
+    syllabusGrid.innerHTML = filtered.map(item => {
+      const pdfUrl = String(item.pdfUrl || "");
+
+      // Only allow secure PDF URLs
+      let safePdfUrl = "";
+
+      try {
+        const parsedUrl = new URL(pdfUrl);
+
+        if (parsedUrl.protocol === "https:") {
+          safePdfUrl = parsedUrl.href;
+        }
+      } catch (error) {
+        safePdfUrl = "";
+      }
+
+      return `
+        <article class="syllabus-card">
+          <div class="pdf-icon">📕</div>
+
+          <h3>${escapeHTML(item.title)}</h3>
+
+          <div class="details">
+            <div><strong>Course:</strong> ${escapeHTML(item.course)}</div>
+            <div><strong>Board:</strong> ${escapeHTML(item.board || "Not specified")}</div>
+            <div><strong>Session:</strong> ${escapeHTML(item.academicSession || "Not specified")}</div>
+          </div>
+
+          ${item.description ? `
+            <p class="description">
+              ${escapeHTML(item.description)}
+            </p>
+          ` : ""}
+
+          <div class="card-actions">
+            ${safePdfUrl ? `
+              <a
+                class="btn btn-view"
+                href="${escapeHTML(safePdfUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >View PDF ↗</a>
+
+              <a
+                class="btn btn-download"
+                href="${escapeHTML(safePdfUrl)}"
+                download
+              >Download ↓</a>
+            ` : `
+              <span class="description">PDF is currently unavailable.</span>
+            `}
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  searchInput.addEventListener("input", renderSyllabus);
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  loadSyllabus();
+</script>
+
+</body>
+</html>
