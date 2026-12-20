@@ -4,6 +4,7 @@ const session = require("express-session");
 const MongoStore = require("connect-mongo").default;
 const bcrypt = require("bcryptjs");
 const Student = require("../models/Student");
+const ExamLink = require("../models/ExamLink");
 
 const {
   upload,
@@ -425,6 +426,40 @@ router.post("/change-password", (req, res) => {
     message: "Please contact the administrator for password assistance."
   });
 });
+  
+// GET PUBLISHED EXAM LINKS - STUDENT
+router.get("/exam-links", requireStudent, async (req, res) => {
+  try {
+    const student = await Student.findById(req.session.studentId)
+      .select("isActive");
+
+    if (!student || student.isActive === false) {
+      return res.status(401).json({
+        success: false,
+        message: "Student account not found or inactive."
+      });
+    }
+
+    const exams = await ExamLink.find({
+      isPublished: true
+    })
+      .select("title url description course createdAt")
+      .sort({ createdAt: -1 });
+
+    return res.json({
+      success: true,
+      exams
+    });
+  } catch (error) {
+    console.error("Student exam links error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to load exam links."
+    });
+  }
+});
+
 
 router.post("/logout", requireStudent, async (req, res) => {
   try {

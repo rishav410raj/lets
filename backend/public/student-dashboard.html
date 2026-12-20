@@ -597,12 +597,26 @@ footer {
           <p>Your profile information is managed by the institute. Contact the administrator to correct personal details.</p>
         </div>
       </div>
-
       <div class="notice">
         For your security, only your own student account information is displayed here.
         If any information is incorrect, contact the institute administrator.
       </div>
-    </section>
+      
+      <!-- AVAILABLE EXAMS -->
+      <section class="exam-section">
+        <h3 class="section-title">Online Examinations</h3>
+      
+        <p class="exam-subtitle">
+          Access the examination links shared by your institute.
+        </p>
+      
+        <div id="studentExamMessage" class="exam-message">
+          Loading available exams...
+        </div>
+      
+        <div id="studentExamList" class="exam-list"></div>
+      </section>
+      </section>
   </main>
 
   <footer>
@@ -653,7 +667,67 @@ footer {
     function renderAvatar(name) {
       avatar.textContent = (name || "S").trim().charAt(0).toUpperCase();
     }
+    async function loadStudentExamLinks() {
+  const examMessage = $("studentExamMessage");
+  const examList = $("studentExamList");
 
+  examMessage.textContent = "Loading available exams...";
+  examList.replaceChildren();
+
+  try {
+    const response = await fetch(`${API}/exam-links`, {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store"
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (response.status === 401 || response.status === 403) {
+      window.location.replace("student-login.html");
+      return;
+    }
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Unable to load exams.");
+    }
+
+    const exams = Array.isArray(data.exams) ? data.exams : [];
+
+    if (!exams.length) {
+      examMessage.textContent = "No examinations are currently available.";
+      return;
+    }
+
+    examMessage.textContent = `${exams.length} examination(s) available.`;
+
+    exams.forEach(exam => {
+      const card = document.createElement("div");
+      card.className = "exam-card";
+
+      const title = document.createElement("h4");
+      title.textContent = exam.title;
+
+      const course = document.createElement("p");
+      course.textContent = `Course: ${exam.course || "All Courses"}`;
+
+      const description = document.createElement("p");
+      description.textContent = exam.description || "Click below to access the examination.";
+
+      const link = document.createElement("a");
+      link.textContent = "Open Examination";
+      link.href = exam.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      card.append(title, course, description, link);
+      examList.appendChild(card);
+    });
+
+  } catch (error) {
+    examMessage.textContent = error.message || "Unable to load examination links.";
+  }
+}
     async function loadProfile() {
       showMessage("Loading your latest profile...");
 
@@ -704,6 +778,7 @@ footer {
 
         message.hidden = true;
         profileCard.hidden = false;
+        loadStudentExamLinks();
       } catch (error) {
         showMessage(
           error.message || "Unable to connect to the server.",

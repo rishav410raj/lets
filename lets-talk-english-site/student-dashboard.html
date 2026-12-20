@@ -417,6 +417,66 @@ main {
   font-size: 13px;
   line-height: 1.8;
 }
+/* Student Exam Links */
+
+.exam-section {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.exam-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.exam-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+}
+
+.exam-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+}
+
+.exam-card h4 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.exam-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.exam-card a {
+  display: inline-block;
+  padding: 10px 15px;
+  border-radius: 9px;
+  color: #fff;
+  background: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.exam-card a:hover {
+  background: var(--primary-dark);
+}
+
+.exam-message {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
 
 /* Footer */
 
@@ -602,6 +662,27 @@ footer {
         For your security, only your own student account information is displayed here.
         If any information is incorrect, contact the institute administrator.
       </div>
+      <!-- AVAILABLE EXAMS -->
+<section class="exam-section">
+
+  <h3 class="section-title">Online Examinations</h3>
+
+  <p class="exam-subtitle">
+    Access the examination links shared by your institute.
+  </p>
+
+  <div
+    id="studentExamMessage"
+    class="exam-message"
+    role="status"
+    aria-live="polite"
+  >
+    Loading available exams...
+  </div>
+
+  <div id="studentExamList" class="exam-list"></div>
+
+</section>
     </section>
   </main>
 
@@ -654,6 +735,77 @@ footer {
       avatar.textContent = (name || "S").trim().charAt(0).toUpperCase();
     }
 
+    async function loadStudentExamLinks() {
+  const examMessage = $("studentExamMessage");
+  const examList = $("studentExamList");
+
+  examMessage.textContent = "Loading available exams...";
+  examList.replaceChildren();
+
+  try {
+    const response = await fetch(`${API}/exam-links`, {
+      method: "GET",
+      credentials: "include",
+      cache: "no-store",
+      headers: {
+        Accept: "application/json"
+      }
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (response.status === 401 || response.status === 403) {
+      window.location.replace("student-login.html");
+      return;
+    }
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Unable to load exams.");
+    }
+
+    const exams = Array.isArray(data.exams) ? data.exams : [];
+
+    if (!exams.length) {
+      examMessage.textContent =
+        "No examinations are currently available.";
+      return;
+    }
+
+    examMessage.textContent =
+      `${exams.length} examination(s) available.`;
+
+    exams.forEach(exam => {
+      const card = document.createElement("div");
+      card.className = "exam-card";
+
+      const title = document.createElement("h4");
+      title.textContent = exam.title || "Online Examination";
+
+      const course = document.createElement("p");
+      course.textContent =
+        `Course: ${exam.course || "All Courses"}`;
+
+      const description = document.createElement("p");
+      description.textContent =
+        exam.description ||
+        "Click below to access the examination.";
+
+      const link = document.createElement("a");
+      link.textContent = "Open Examination";
+      link.href = exam.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      card.append(title, course, description, link);
+      examList.appendChild(card);
+    });
+
+  } catch (error) {
+    examMessage.textContent =
+      error.message || "Unable to load examination links.";
+  }
+}
+
     async function loadProfile() {
       showMessage("Loading your latest profile...");
 
@@ -704,6 +856,7 @@ footer {
 
         message.hidden = true;
         profileCard.hidden = false;
+        loadStudentExamLinks()
       } catch (error) {
         showMessage(
           error.message || "Unable to connect to the server.",

@@ -18,8 +18,8 @@ const Notification = require("./models/Notification");
 const Syllabus = require("./models/Syllabus");
 
 const notificationRoutes = require("./routes/notificationRoutes");
-
-
+const ExamLink = require("./models/ExamLink");
+const examLinkRoutes = require("./routes/examLinkRoutes");
 const {
   adminRouter: adminStudyMaterialRouter,
   studentRouter: studentStudyMaterialRouter
@@ -197,6 +197,11 @@ async function verifyAdmin(req, res, next) {
   }
 }
 
+app.use(
+  "/api/admin/exam-links",
+  verifyAdmin,
+  examLinkRoutes
+);
 // -------------------- VALIDATION HELPERS --------------------
 
 function validateCourse(body) {
